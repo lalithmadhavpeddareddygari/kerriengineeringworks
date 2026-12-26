@@ -53,12 +53,12 @@
                     A good OES can send the finished result by TCP/IP, by writing an XML / ASCII / CSV file, or by serial RS-232. Printer output is the last resort.
                 </li>
                 <li>
-                    <strong>Lab gateway reads the export.</strong>
-                    A Kerri gateway PC beside the spectrometer captures the result. It checks that the sample number matches the dispatched sample, then compares each element with the grade limits.
+                    <strong>A lab PC stores the result in a database.</strong>
+                    A dedicated Kerri PC is optional. Any reliable lab PC or small server can run a capture program and a database. The capture program reads the spectrometer export, checks that the sample number matches the dispatched sample, compares each element with the grade limits, and writes the result into the database.
                 </li>
                 <li>
-                    <strong>Result travels to the shop floor.</strong>
-                    The gateway sends the checked result over the plant LAN, or over a dedicated cable or radio if the plant has no LAN. TCP/IP works across the foundry. Distance only decides copper, switch, or fibre.
+                    <strong>The shop-floor display fetches the result.</strong>
+                    The display, or a small PC behind the display, reads the latest accepted result from that database over the plant LAN, or over a dedicated cable or radio if the plant has no LAN. TCP/IP works across the foundry. Distance only decides copper, switch, or fibre.
                 </li>
                 <li>
                     <strong>Shop-floor display shows the decision.</strong>
@@ -66,21 +66,27 @@
                 </li>
             </ol>
 
-            <div class="flow" aria-label="Transfer path from spectrometer to shop floor">
+            <div class="flow" aria-label="Transfer path from spectrometer to database to shop floor">
                 <div class="flow-box">Spectrometer PC<br><span>digital result</span></div>
                 <div class="flow-arrow">TCP/IP, file, or serial</div>
-                <div class="flow-box">Lab gateway<br><span>match ID, check grade</span></div>
-                <div class="flow-arrow">LAN, cable, fibre, or radio</div>
+                <div class="flow-box">Lab PC and database<br><span>store, match ID, check grade</span></div>
+                <div class="flow-arrow">display fetches result</div>
                 <div class="flow-box">Shop-floor display<br><span>live chemistry and decision</span></div>
             </div>
 
+            <h3>Is a Kerri PC required?</h3>
+            <p>A separate Kerri PC is useful, and it is optional. The required pieces are a place to capture the spectrometer result, a database to store it, and a display that can read that database. Those jobs can sit on an existing lab PC, a plant server, or a small industrial PC. The shop-floor screen itself also needs a small computer if it is only a monitor. A simple LED board cannot fetch from a database on its own.</p>
+
+            <h3>Why put the result in a database</h3>
+            <p>The spectrometer writes or exports one result. The database keeps that result, the sample identity, the grade decision, and the history. The shop-floor display then asks the database for the latest result for its furnace or station. If the display is restarted, it can fetch the last result again. A second display can read the same database without a second link to the spectrometer.</p>
+
             <h3>If the plant already has a LAN</h3>
-            <p>The spectrometer PC, lab gateway, and shop-floor display join the existing plant network. The result is a small data packet and can cross a foundry without changing the protocol.</p>
+            <p>The spectrometer PC, lab PC, database, and shop-floor display join the existing plant network. The display fetches a small data record and can do that across a foundry without changing the protocol.</p>
 
             <h3>If the plant has no LAN</h3>
-            <p>Kerri installs a dedicated link. That cable or radio becomes a small private network used only for this display system. Copper is used up to 100 metres per run. A switch extends copper in 100 metre hops. Fibre is used for a long or electrically noisy route. Wireless is the fallback when a cable cannot be pulled.</p>
+            <p>Kerri installs a dedicated link. That cable or radio becomes a small private network used only for this display system. Copper is used up to 100 metres per run. A switch extends copper in 100 metre hops. Fibre is used for a long or electrically noisy route. Wireless is the fallback when a cable cannot be pulled. The display still fetches the result from the database over that private link.</p>
 
-            <div class="note">The gateway reads the exported result and leaves the spectrometer and laboratory method unchanged. The lab still confirms sample identity and spark quality before the floor is told to go ahead.</div>
+            <div class="note">The capture program reads the exported result and leaves the spectrometer and laboratory method unchanged. The lab still confirms sample identity and spark quality before the result is written as accepted and shown on the floor.</div>
         </section>
 
         <section class="card" id="display">
@@ -150,15 +156,19 @@
                         <td>One screen per station</td>
                         <td>If more than one furnace or sending station is waiting, each needs its own display, and the result must be routed by furnace or station ID.</td>
                     </tr>
+                    <tr>
+                        <td>Fetch from the database</td>
+                        <td>The display, or a small PC behind it, must be able to read the latest result from the lab database and refresh when a new accepted result arrives.</td>
+                    </tr>
                 </tbody>
             </table>
         </section>
 
         <section class="card" id="modes">
             <h2>3. Transfer modes, with pros and cons</h2>
-            <p class="lead">Two hops are involved. First the result leaves the spectrometer PC inside the lab. Then it travels from the lab to the shop floor. The tables below cover both.</p>
+            <p class="lead">Two hops are involved. First the result leaves the spectrometer PC and is stored in the lab database. Then the shop-floor display fetches that result. The tables below cover both.</p>
 
-            <h3>A. From spectrometer PC to lab gateway</h3>
+            <h3>A. From spectrometer PC to lab PC and database</h3>
             <table>
                 <thead>
                     <tr>
@@ -171,11 +181,11 @@
                     <tr>
                         <td>TCP/IP from spectrometer software</td>
                         <td>Fast, automatic, modern, easy to supervise. SPECTRO Spark Analyzer Pro and Thermo OXSAS / ARLcom both support this.</td>
-                        <td>Needs the export option enabled, and the spectrometer PC must allow a local network connection to the gateway.</td>
+                        <td>Needs the export option enabled, and the spectrometer PC must allow a local network connection to the lab PC that stores the database.</td>
                     </tr>
                     <tr>
                         <td>Result file drop (XML, ASCII, CSV)</td>
-                        <td>Simple and widely available. Gateway watches a folder and picks up each new file. Easy to keep a copy of every result.</td>
+                        <td>Simple and widely available. The capture program watches a folder and writes each new file into the database. Easy to keep a copy of every result.</td>
                         <td>Slightly slower than a live socket. Folder path and file format must stay fixed. A stuck file share can delay the floor.</td>
                     </tr>
                     <tr>
@@ -196,7 +206,7 @@
                 </tbody>
             </table>
 
-            <h3>B. From lab gateway to shop-floor display</h3>
+            <h3>B. From lab database to shop-floor display</h3>
             <table>
                 <thead>
                     <tr>
@@ -246,13 +256,13 @@
 
             <div class="recommend">
                 <h3>Recommended first choice</h3>
-                <p>Capture the spectrometer result by TCP/IP or file export into the lab gateway. Send it to the shop floor on the plant LAN if one exists. If no LAN exists, pull a dedicated cable: copper for a short route, fibre for a long or noisy route. Use industrial wireless only when the survey shows that cabling cannot be done.</p>
+                <p>Capture the spectrometer result by TCP/IP or file export and store it in a database on a lab PC or server. Let the shop-floor display fetch the latest accepted result from that database. Use the plant LAN if one exists. If no LAN exists, pull a dedicated cable: copper for a short route, fibre for a long or noisy route. Use industrial wireless only when the survey shows that cabling cannot be done.</p>
             </div>
         </section>
 
         <section class="card" id="questions">
             <h2>4. Questions that need answers from the plant</h2>
-            <p class="lead">These answers size the gateway, the cable, and the display. They do not change the basic transfer path.</p>
+            <p class="lead">These answers size the lab PC, database, cable, and display. They do not change the basic transfer path.</p>
             <ol class="questions">
                 <li>Which Brakes India plant and shop is this first line for: Sholinghur, Naidupeta, or another unit?</li>
                 <li>What is the spectrometer make, model, and software name on the laboratory PC?</li>
@@ -268,6 +278,8 @@
                 <li>Does the plant already store spectrometer results in a LIMS or quality system that this display must also feed?</li>
                 <li>Is a hooter or beacon required when a new result arrives?</li>
                 <li>Who will own the network link after commissioning: plant IT, laboratory, or maintenance?</li>
+                <li>Can an existing lab PC or plant server host the result database, or should Kerri supply a dedicated PC?</li>
+                <li>Will the shop-floor display be a monitor with a small PC, or a simple LED board that cannot fetch from a database by itself?</li>
             </ol>
         </section>
     </main>
