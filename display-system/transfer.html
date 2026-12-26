@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab to Shop-floor Transfer Design | Kerri Engineering Works</title>
+    <link rel="stylesheet" href="css/display.css">
+</head>
+<body>
+    <header class="topbar">
+        <div>
+            <h1>Kerri Engineering Works</h1>
+            <p>Display system design — how the spectrometer result reaches the shop floor</p>
+        </div>
+        <nav class="nav">
+            <a href="index.html">Overview</a>
+            <a class="active" href="transfer.html">Transfer design</a>
+            <a href="sending.html">Sending station</a>
+            <a href="lab.html">Laboratory</a>
+            <a href="shopfloor.html">Shop-floor display</a>
+            <a href="history.html">History</a>
+        </nav>
+    </header>
+
+    <main class="wrap design-page">
+        <section class="card">
+            <p class="kicker">Brake India routing survey</p>
+            <h2>How the result moves from the laboratory to the shop floor</h2>
+            <p class="lead">The pneumatic line already carries the sample from the melt shop to the lab. After the spectrometer finishes, the chemistry has to travel back to the people waiting on the floor. This page covers that return path, the minimum shop-floor display, the transfer modes, and the questions still needed from the plant.</p>
+            <div class="toc">
+                <a href="#transfer">1. Transfer path</a>
+                <a href="#display">2. Shop-floor display minimums</a>
+                <a href="#modes">3. Transfer modes</a>
+                <a href="#questions">4. Questions for the plant</a>
+            </div>
+        </section>
+
+        <section class="card" id="transfer">
+            <h2>1. How the information is transferred</h2>
+            <p class="lead">After the spark, the instrument PC already holds a digital result: sample number, grade, element values, and time. The display system carries that digital result to the shop floor.</p>
+
+            <ol class="steps">
+                <li>
+                    <strong>Sending station creates the identity.</strong>
+                    Before the carrier leaves, the operator enters furnace, heat or ladle number, grade, and sample number. The same sample number is later typed or scanned on the spectrometer.
+                </li>
+                <li>
+                    <strong>Sample reaches the lab and is analysed.</strong>
+                    The lab prepares the coin sample and sparks it on the stationary OES. Brakes India is expected to use a decent foundry OES of this class, typically SPECTRO SPECTROMAXx / SPECTROLAB or Thermo ARL iSpark / 3460. The exact make is confirmed on the survey.
+                </li>
+                <li>
+                    <strong>Spectrometer exports the result.</strong>
+                    A good OES can send the finished result by TCP/IP, by writing an XML / ASCII / CSV file, or by serial RS-232. Printer output is the last resort.
+                </li>
+                <li>
+                    <strong>Lab gateway reads the export.</strong>
+                    A Kerri gateway PC beside the spectrometer captures the result. It checks that the sample number matches the dispatched sample, then compares each element with the grade limits.
+                </li>
+                <li>
+                    <strong>Result travels to the shop floor.</strong>
+                    The gateway sends the checked result over the plant LAN, or over a dedicated cable or radio if the plant has no LAN. TCP/IP works across the foundry. Distance only decides copper, switch, or fibre.
+                </li>
+                <li>
+                    <strong>Shop-floor display shows the decision.</strong>
+                    The screen shows heat identity, chemistry, in-spec colours, and GO AHEAD, CORRECT THE MELT, or HOLD.
+                </li>
+            </ol>
+
+            <div class="flow" aria-label="Transfer path from spectrometer to shop floor">
+                <div class="flow-box">Spectrometer PC<br><span>digital result</span></div>
+                <div class="flow-arrow">TCP/IP, file, or serial</div>
+                <div class="flow-box">Lab gateway<br><span>match ID, check grade</span></div>
+                <div class="flow-arrow">LAN, cable, fibre, or radio</div>
+                <div class="flow-box">Shop-floor display<br><span>live chemistry and decision</span></div>
+            </div>
+
+            <h3>If the plant already has a LAN</h3>
+            <p>The spectrometer PC, lab gateway, and shop-floor display join the existing plant network. The result is a small data packet and can cross a foundry without changing the protocol.</p>
+
+            <h3>If the plant has no LAN</h3>
+            <p>Kerri installs a dedicated link. That cable or radio becomes a small private network used only for this display system. Copper is used up to 100 metres per run. A switch extends copper in 100 metre hops. Fibre is used for a long or electrically noisy route. Wireless is the fallback when a cable cannot be pulled.</p>
+
+            <div class="note">The gateway reads the exported result and leaves the spectrometer and laboratory method unchanged. The lab still confirms sample identity and spark quality before the floor is told to go ahead.</div>
+        </section>
+
+        <section class="card" id="display">
+            <h2>2. Bare minimum requirements for the shop-floor display</h2>
+            <p class="lead">The display is a working tool on a hot, dusty melt shop. It has to be readable from a few metres, stay on through the shift, and never show a result against the wrong heat.</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Requirement</th>
+                        <th>Minimum need</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Readability</td>
+                        <td>Large characters, high contrast, readable from 3 to 5 metres in shop lighting.</td>
+                    </tr>
+                    <tr>
+                        <td>Identity</td>
+                        <td>Always show sample number, heat or ladle number, furnace, and grade with the result.</td>
+                    </tr>
+                    <tr>
+                        <td>Chemistry</td>
+                        <td>Show the controlled elements for that grade, with the plant min and max limits.</td>
+                    </tr>
+                    <tr>
+                        <td>Decision</td>
+                        <td>One clear banner: GO AHEAD, CORRECT THE MELT, or HOLD.</td>
+                    </tr>
+                    <tr>
+                        <td>Colour rule</td>
+                        <td>Green inside limits, amber below minimum, red above maximum.</td>
+                    </tr>
+                    <tr>
+                        <td>Live status</td>
+                        <td>Show sample in transit, in lab, analysing, result ready, or hold. The floor must see progress while waiting.</td>
+                    </tr>
+                    <tr>
+                        <td>Last result held</td>
+                        <td>Keep the last accepted result on screen until the next sample for that station is dispatched.</td>
+                    </tr>
+                    <tr>
+                        <td>New-result alert</td>
+                        <td>Hooter or beacon when a new accepted result arrives, so the crew need not stare at the screen.</td>
+                    </tr>
+                    <tr>
+                        <td>Link-lost warning</td>
+                        <td>If the lab link drops, keep the last good result and show a clear LINK LOST warning.</td>
+                    </tr>
+                    <tr>
+                        <td>Industrial build</td>
+                        <td>Display and enclosure suitable for heat, dust, and continuous 24-hour operation, mounted as industrial shop-floor equipment.</td>
+                    </tr>
+                    <tr>
+                        <td>Power</td>
+                        <td>Stable supply with UPS so a short power dip does not blank the last result.</td>
+                    </tr>
+                    <tr>
+                        <td>Mounting</td>
+                        <td>Fixed at the sending station or furnace platform, facing the waiting crew, protected from splash and impact.</td>
+                    </tr>
+                    <tr>
+                        <td>No floor typing</td>
+                        <td>The shop-floor screen is for viewing. Sample identity is entered at the sending station, not on the display.</td>
+                    </tr>
+                    <tr>
+                        <td>One screen per station</td>
+                        <td>If more than one furnace or sending station is waiting, each needs its own display, and the result must be routed by furnace or station ID.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="card" id="modes">
+            <h2>3. Transfer modes, with pros and cons</h2>
+            <p class="lead">Two hops are involved. First the result leaves the spectrometer PC inside the lab. Then it travels from the lab to the shop floor. The tables below cover both.</p>
+
+            <h3>A. From spectrometer PC to lab gateway</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Mode</th>
+                        <th>Pros</th>
+                        <th>Cons</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>TCP/IP from spectrometer software</td>
+                        <td>Fast, automatic, modern, easy to supervise. SPECTRO Spark Analyzer Pro and Thermo OXSAS / ARLcom both support this.</td>
+                        <td>Needs the export option enabled, and the spectrometer PC must allow a local network connection to the gateway.</td>
+                    </tr>
+                    <tr>
+                        <td>Result file drop (XML, ASCII, CSV)</td>
+                        <td>Simple and widely available. Gateway watches a folder and picks up each new file. Easy to keep a copy of every result.</td>
+                        <td>Slightly slower than a live socket. Folder path and file format must stay fixed. A stuck file share can delay the floor.</td>
+                    </tr>
+                    <tr>
+                        <td>Serial RS-232</td>
+                        <td>Works on older instruments. Independent of the plant LAN. Reliable over a short lab cable.</td>
+                        <td>Short distance, one device per port, slower, and the telegram format differs by make.</td>
+                    </tr>
+                    <tr>
+                        <td>Printer-port capture</td>
+                        <td>Can work when the only live output is the report printer.</td>
+                        <td>Fragile. Layout changes break parsing. Poor choice for a go-ahead decision.</td>
+                    </tr>
+                    <tr>
+                        <td>Manual entry on the lab console</td>
+                        <td>Keeps the floor informed if the automatic link is down.</td>
+                        <td>Typing errors. Must be marked as manual on the history log. Use only as fallback.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>B. From lab gateway to shop-floor display</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Mode</th>
+                        <th>Pros</th>
+                        <th>Cons</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Existing plant LAN, TCP/IP</td>
+                        <td>Uses cable and switches already in the plant. Easy to add a second display. Distance is handled by the existing network.</td>
+                        <td>Needs IT permission, IP addresses, and a stable plant network. Lab and shop floor must be allowed to talk.</td>
+                    </tr>
+                    <tr>
+                        <td>Dedicated Ethernet cable</td>
+                        <td>Works when there is no LAN. Simple, fast, and private to this system. TCP/IP still runs on the cable.</td>
+                        <td>Copper is limited to 100 metres per run. Cable must be pulled and protected on the shop floor.</td>
+                    </tr>
+                    <tr>
+                        <td>Ethernet with a switch</td>
+                        <td>Extends a copper route beyond 100 metres. Can feed more than one display.</td>
+                        <td>Needs a powered switch in a protected location. Still depends on a cable route.</td>
+                    </tr>
+                    <tr>
+                        <td>Optical fibre</td>
+                        <td>Covers long routes. Immune to furnace and crane electrical noise. Good for outdoor or gallery runs.</td>
+                        <td>Higher material and termination cost. Needs media converters and careful handling.</td>
+                    </tr>
+                    <tr>
+                        <td>RS-485 serial cable</td>
+                        <td>Long copper run, simple, proven on older LED boards. Works without Ethernet on the floor.</td>
+                        <td>Less flexible for rich screens and history. Harder to add extra displays later than Ethernet.</td>
+                    </tr>
+                    <tr>
+                        <td>Industrial wireless</td>
+                        <td>No long cable pull. Useful where the route crosses a road, crane bay, or finished floor.</td>
+                        <td>Melt-shop steel, furnaces, and cranes can drop the link. Needs industrial radios, a survey of the path, and a fallback plan.</td>
+                    </tr>
+                    <tr>
+                        <td>Vendor screen mirror / Web App</td>
+                        <td>Quick way to show the lab screen on another device in the same room or nearby Wi-Fi.</td>
+                        <td>Shows the lab screen only. Furnace routing and Kerri grade logic stay outside this option, so it is a poor main shop-floor system.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="recommend">
+                <h3>Recommended first choice</h3>
+                <p>Capture the spectrometer result by TCP/IP or file export into the lab gateway. Send it to the shop floor on the plant LAN if one exists. If no LAN exists, pull a dedicated cable: copper for a short route, fibre for a long or noisy route. Use industrial wireless only when the survey shows that cabling cannot be done.</p>
+            </div>
+        </section>
+
+        <section class="card" id="questions">
+            <h2>4. Questions that need answers from the plant</h2>
+            <p class="lead">These answers size the gateway, the cable, and the display. They do not change the basic transfer path.</p>
+            <ol class="questions">
+                <li>Which Brakes India plant and shop is this first line for: Sholinghur, Naidupeta, or another unit?</li>
+                <li>What is the spectrometer make, model, and software name on the laboratory PC?</li>
+                <li>Can the spectrometer already export results by TCP/IP, file, or serial? Is that export switched on today?</li>
+                <li>Is the spectrometer PC already connected to a plant LAN?</li>
+                <li>Is there a LAN between the laboratory and the melt-shop sending station or furnace platform?</li>
+                <li>If there is no LAN, can a cable be pulled from lab to shop floor? What is the route length?</li>
+                <li>Does the route run outdoors, across a crane bay, or beside furnaces where fibre would be safer than copper?</li>
+                <li>How many furnaces, sending stations, and shop-floor displays are required?</li>
+                <li>Where exactly should each display hang, and from how far must the crew read it?</li>
+                <li>Which grades and elements must appear, and what are the official min and max limits?</li>
+                <li>Must the chemist confirm every result before the floor is told to go ahead?</li>
+                <li>Does the plant already store spectrometer results in a LIMS or quality system that this display must also feed?</li>
+                <li>Is a hooter or beacon required when a new result arrives?</li>
+                <li>Who will own the network link after commissioning: plant IT, laboratory, or maintenance?</li>
+            </ol>
+        </section>
+    </main>
+</body>
+</html>
