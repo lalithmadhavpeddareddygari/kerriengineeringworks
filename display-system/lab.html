@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laboratory Console | Kerri Display System</title>
+    <link rel="stylesheet" href="css/display.css">
+</head>
+<body>
+    <header class="topbar">
+        <div>
+            <h1>Laboratory console</h1>
+            <p>Receive the sample, capture the spectrometer result, and release it to the shop floor</p>
+        </div>
+        <nav class="nav">
+            <a href="index.html">Overview</a>
+            <a href="sending.html">Sending station</a>
+            <a class="active" href="lab.html">Laboratory</a>
+            <a href="shopfloor.html">Shop-floor display</a>
+            <a href="history.html">History</a>
+        </nav>
+    </header>
+    <main class="wrap grid-2">
+        <section class="card">
+            <h2>Incoming samples</h2>
+            <p class="lead">Select a sample to work on.</p>
+            <div class="queue" id="queue"></div>
+        </section>
+        <section class="card">
+            <h2>Spectrometer result</h2>
+            <p class="lead" id="activeLead">No sample selected.</p>
+            <div id="workArea" hidden>
+                <div class="actions">
+                    <button type="button" id="receiveBtn">Mark received</button>
+                    <button type="button" id="analyseBtn">Start analysis</button>
+                    <button type="button" class="secondary" id="passBtn">Load in-spec result</button>
+                    <button type="button" class="secondary" id="failBtn">Load out-of-spec result</button>
+                </div>
+                <div class="elements" id="elementInputs"></div>
+                <div class="actions">
+                    <button type="button" id="acceptBtn">Accept result and send to shop floor</button>
+                    <button type="button" class="danger" id="rejectBtn">Reject spark / hold</button>
+                </div>
+            </div>
+            <div class="note" id="labNote">The plant system will capture the spectrometer result automatically. This prototype lets the lab load or edit the values, then confirm them.</div>
+        </section>
+    </main>
+    <script src="js/store.js"></script>
+    <script>
+        let selectedId = null;
+
+        function statusLabel(status) {
+            return {
+                in_transit: "In transit",
+                in_lab: "In lab",
+                analysing: "Analysing",
+                hold: "Hold",
+                result: "Result accepted"
+            }[status] || status;
+        }
+
+        function selectedSample() {
+            return KerriDisplay.load().samples.find(function (sample) { return sample.id === selectedId; });
+        }
+
+        function renderQueue() {
+            const state = KerriDisplay.load();
+            const queue = document.getElementById("queue");
+            if (!state.samples.length) {
+                queue.innerHTML = "<p class='lead'>No samples yet. Dispatch one from the sending station.</p>";
+                return;
+            }
+            queue.innerHTML = state.samples.map(function (sample) {
+                const active = sample.id === selectedId ? " style='border-color:#0055a5'" : "";
+                return "<button type='button' class='queue-item' data-id='" + sample.id + "'" + active + ">" +
+                    "<strong>" + sample.id + " · " + sample.heat + "</strong>" +
+                    "<div class='meta'>" + sample.furnace + " · " + sample.grade + " · " + statusLabel(sample.status) + "</div></button>";
+            }).join("");
+            queue.querySelectorAll("[data-id]").forEach(function (btn) {
+                btn.addEventListener("click", function () {
+                    selectedId = btn.getAttribute("data-id");
+                    render();
+                });
+            });
+        }
+
+        function renderWork() {
+            const sample = selectedSample();
+            const work = document.getElementById("workArea");
+            const lead = document.getElementById("activeLead");
+            if (!sample) {
+                work.hidden = true;
+                lead.textContent = "No sample selected.";
+                return;
+            }
+            work.hidden = false;
+            lead.textContent = sample.id + " · heat " + sample.heat + " · " + sample.furnace + " · " + sample.grade + " · " + statusLabel(sample.status);
+            const grade = KerriDisplay.getGrade(sample.grade);
+            const inputs = document.getElementById("elementInputs");
+            const current = {};
+            inputs.querySelectorAll("input").forEach(function (input) {
+                current[input.name] = input.value;
+            });
+            inputs.innerHTML = Object.keys(grade.elements).map(function (el) {
+                const spec = grade.elements[el];
+                const value = current[el] || (sample.result && sample.result.values ? sample.result.values[el] : "");
+                return "<label class='element'><span>" + el + "  (" + spec.min + " – " + spec.max + ")</span>" +
+                    "<input name='" + el + "' type='number' step='0.001' value='" + value + "'></label>";
+            }).join("");
+            document.getElementById("receiveBtn").disabled = sample.status !== "in_transit";
+            document.getElementById("analyseBtn").disabled = sample.status !== "in_lab" && sample.status !== "hold";
+            document.getElementById("acceptBtn").disabled = sample.status !== "analysing" && sample.status !== "in_lab";
+        }
+
+        function readValues() {
+            const values = {};
+            document.querySelectorAll("#elementInputs input").forEach(function (input) {
+                values[input.name] = Number(input.value);
+            });
+            return values;
+        }
+
+        function loadPreset(kind) {
+            const sample = selectedSample();
+            if (!sample) return;
+            const preset = KerriDisplay.SAMPLE_RESULTS[sample.grade][kind];
+            Object.keys(preset).forEach(function (el) {
+                const input = document.querySelector("#elementInputs input[name='" + el + "']");
+                if (input) input.value = preset[el];
+            });
+        }
+
+        function render() {
+            renderQueue();
+            renderWork();
+        }
+
+        document.getElementById("receiveBtn").addEventListener("click", function () {
+            if (!selectedId) return;
+            KerriDisplay.updateStatus(selectedId, "in_lab");
+            document.getElementById("labNote").textContent = selectedId + " received in the laboratory.";
+            render();
+        });
+        document.getElementById("analyseBtn").addEventListener("click", function () {
+            if (!selectedId) return;
+            KerriDisplay.updateStatus(selectedId, "analysing");
+            document.getElementById("labNote").textContent = selectedId + " is on the spectrometer.";
+            render();
+        });
+        document.getElementById("passBtn").addEventListener("click", function () { loadPreset("pass"); });
+        document.getElementById("failBtn").addEventListener("click", function () { loadPreset("fail"); });
+        document.getElementById("acceptBtn").addEventListener("click", function () {
+            const sample = selectedSample();
+            if (!sample) return;
+            const values = readValues();
+            const missing = Object.keys(values).some(function (el) { return Number.isNaN(values[el]); });
+            if (missing) {
+                document.getElementById("labNote").textContent = "Enter every element value before accepting the result.";
+                return;
+            }
+            const accepted = KerriDisplay.acceptResult(sample.id, values, "spectrometer");
+            document.getElementById("labNote").textContent =
+                accepted.id + " accepted. Shop-floor decision: " + accepted.result.decision + ".";
+            render();
+        });
+        document.getElementById("rejectBtn").addEventListener("click", function () {
+            if (!selectedId) return;
+            KerriDisplay.rejectSpark(selectedId, "Spark rejected in the laboratory. Re-spark required.");
+            document.getElementById("labNote").textContent = selectedId + " held. Shop floor must not go ahead.";
+            render();
+        });
+
+        KerriDisplay.subscribe(render);
+        render();
+    </script>
+</body>
+</html>

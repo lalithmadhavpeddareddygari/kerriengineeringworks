@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop-floor Display | Kerri Display System</title>
+    <link rel="stylesheet" href="css/display.css">
+</head>
+<body class="shopfloor">
+    <div class="shop-wrap">
+        <div class="shop-head">
+            <div>
+                <div class="shop-kicker">KERRI ENGINEERING WORKS · MELT SHOP</div>
+                <div class="shop-title">Live spectrometer result</div>
+            </div>
+            <div>
+                <div class="clock" id="clock">--:--:--</div>
+                <div class="shop-kicker" style="text-align:right;"><a href="index.html" style="color:#8fb4d6;">Overview</a></div>
+            </div>
+        </div>
+        <div class="status-banner wait" id="banner">
+            <div class="label">STATUS</div>
+            <div class="value" id="statusText">WAITING FOR SAMPLE</div>
+        </div>
+        <div class="identity">
+            <div class="id-box"><span>SAMPLE</span><strong id="sampleId">—</strong></div>
+            <div class="id-box"><span>HEAT / LADLE</span><strong id="heatId">—</strong></div>
+            <div class="id-box"><span>FURNACE</span><strong id="furnaceId">—</strong></div>
+            <div class="id-box"><span>GRADE</span><strong id="gradeId">—</strong></div>
+        </div>
+        <div class="chem-grid" id="chemGrid"></div>
+        <div class="shop-foot">
+            <div id="footLeft">Shop floor waits here for go-ahead after spectro analysis.</div>
+            <div id="footRight">Display link live</div>
+        </div>
+    </div>
+    <script src="js/store.js"></script>
+    <script>
+        function tick() {
+            document.getElementById("clock").textContent = new Date().toLocaleTimeString();
+        }
+
+        function bannerClass(sample) {
+            if (!sample) return "wait";
+            if (sample.status === "result" && sample.result && sample.result.decision === "GO AHEAD") return "go";
+            if (sample.status === "result") return "trim";
+            if (sample.status === "hold") return "hold";
+            return "wait";
+        }
+
+        function statusText(sample) {
+            if (!sample) return "WAITING FOR SAMPLE";
+            if (sample.status === "in_transit") return "SAMPLE IN TRANSIT";
+            if (sample.status === "in_lab") return "SAMPLE IN LABORATORY";
+            if (sample.status === "analysing") return "ANALYSIS IN PROGRESS";
+            if (sample.status === "hold") return "HOLD — DO NOT PROCEED";
+            if (sample.status === "result") return sample.result.decision;
+            return sample.status.toUpperCase();
+        }
+
+        function renderChem(sample) {
+            const grid = document.getElementById("chemGrid");
+            if (!sample || !sample.result || !sample.result.elements) {
+                const grade = sample ? KerriDisplay.getGrade(sample.grade) : KerriDisplay.getGrade("FG-220");
+                grid.innerHTML = Object.keys(grade.elements).map(function (el) {
+                    const spec = grade.elements[el];
+                    return "<div class='chem'><div class='el'>" + el + "</div><div class='val'>—</div>" +
+                        "<div class='lim'>Limit " + spec.min + " – " + spec.max + "</div></div>";
+                }).join("");
+                return;
+            }
+            grid.innerHTML = Object.keys(sample.result.elements).map(function (el) {
+                const item = sample.result.elements[el];
+                const shown = Number.isNaN(item.value) ? "—" : item.value.toFixed(item.digits);
+                return "<div class='chem " + item.status + "'><div class='el'>" + el + "</div><div class='val'>" + shown + "</div>" +
+                    "<div class='lim'>Limit " + item.min + " – " + item.max + "</div></div>";
+            }).join("");
+        }
+
+        function render() {
+            const state = KerriDisplay.load();
+            const sample = state.samples.find(function (item) { return item.id === state.activeSampleId; }) || state.samples[0] || null;
+            document.getElementById("banner").className = "status-banner " + bannerClass(sample);
+            document.getElementById("statusText").textContent = statusText(sample);
+            document.getElementById("sampleId").textContent = sample ? sample.id : "—";
+            document.getElementById("heatId").textContent = sample ? sample.heat : "—";
+            document.getElementById("furnaceId").textContent = sample ? sample.furnace : "—";
+            document.getElementById("gradeId").textContent = sample ? sample.grade : "—";
+            document.getElementById("footLeft").textContent = sample
+                ? "Last update " + KerriDisplay.formatTime((sample.result && sample.result.acceptedAt) || sample.analysingAt || sample.receivedAt || sample.dispatchedAt)
+                : "Shop floor waits here for go-ahead after spectro analysis.";
+            renderChem(sample);
+        }
+
+        setInterval(tick, 1000);
+        tick();
+        KerriDisplay.subscribe(render);
+        render();
+    </script>
+</body>
+</html>

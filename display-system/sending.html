@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sending Station | Kerri Display System</title>
+    <link rel="stylesheet" href="css/display.css">
+</head>
+<body>
+    <header class="topbar">
+        <div>
+            <h1>Melt shop sending station</h1>
+            <p>Create the sample identity before the carrier is dispatched</p>
+        </div>
+        <nav class="nav">
+            <a href="index.html">Overview</a>
+            <a class="active" href="sending.html">Sending station</a>
+            <a href="lab.html">Laboratory</a>
+            <a href="shopfloor.html">Shop-floor display</a>
+            <a href="history.html">History</a>
+        </nav>
+    </header>
+    <main class="wrap grid-2">
+        <section class="card">
+            <h2>Dispatch sample</h2>
+            <p class="lead">The shop-floor display can only show the right result if this identity travels with the sample.</p>
+            <form id="dispatchForm">
+                <div class="row">
+                    <div>
+                        <label for="furnace">Furnace / line</label>
+                        <select id="furnace" required>
+                            <option>Furnace 1</option>
+                            <option>Furnace 2</option>
+                            <option>Holding ladle</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="heat">Heat / ladle number</label>
+                        <input id="heat" required placeholder="H-2412">
+                    </div>
+                </div>
+                <div class="row">
+                    <div>
+                        <label for="grade">Grade</label>
+                        <select id="grade" required></select>
+                    </div>
+                    <div>
+                        <label for="sampleNumber">Sample number</label>
+                        <input id="sampleNumber" required>
+                    </div>
+                </div>
+                <div class="actions">
+                    <button type="submit">Dispatch to laboratory</button>
+                    <a class="btn secondary" href="shopfloor.html" target="_blank" style="display:inline-block;">Open shop-floor display</a>
+                </div>
+            </form>
+            <div class="note" id="dispatchNote">Fill the identity fields and dispatch. Then receive the sample in the laboratory.</div>
+        </section>
+        <section class="card">
+            <h2>Open samples</h2>
+            <p class="lead">Samples already sent and not yet closed.</p>
+            <div class="queue" id="queue"></div>
+        </section>
+    </main>
+    <script src="js/store.js"></script>
+    <script>
+        const gradeSelect = document.getElementById("grade");
+        Object.keys(KerriDisplay.GRADES).forEach(function (code) {
+            const option = document.createElement("option");
+            option.value = code;
+            option.textContent = KerriDisplay.GRADES[code].name;
+            gradeSelect.appendChild(option);
+        });
+        document.getElementById("sampleNumber").value = KerriDisplay.nextSampleNumber();
+        document.getElementById("heat").value = "H-2412";
+
+        function statusLabel(status) {
+            return {
+                in_transit: "In transit",
+                in_lab: "In lab",
+                analysing: "Analysing",
+                hold: "Hold",
+                result: "Result accepted"
+            }[status] || status;
+        }
+
+        function render() {
+            const state = KerriDisplay.load();
+            const queue = document.getElementById("queue");
+            const open = state.samples.filter(function (sample) { return sample.status !== "result"; });
+            if (!open.length) {
+                queue.innerHTML = "<p class='lead'>No open samples.</p>";
+                return;
+            }
+            queue.innerHTML = open.map(function (sample) {
+                return "<div class='queue-item'><strong>" + sample.id + " · " + sample.heat + "</strong>" +
+                    "<div class='meta'>" + sample.furnace + " · " + sample.grade + " · " + statusLabel(sample.status) +
+                    " · sent " + KerriDisplay.formatTime(sample.dispatchedAt) + "</div></div>";
+            }).join("");
+        }
+
+        document.getElementById("dispatchForm").addEventListener("submit", function (event) {
+            event.preventDefault();
+            const sample = KerriDisplay.dispatchSample({
+                furnace: document.getElementById("furnace").value,
+                heat: document.getElementById("heat").value.trim(),
+                grade: document.getElementById("grade").value,
+                sampleNumber: document.getElementById("sampleNumber").value.trim()
+            });
+            document.getElementById("dispatchNote").textContent =
+                sample.id + " dispatched for heat " + sample.heat + ". Shop-floor display now shows sample in transit.";
+            document.getElementById("sampleNumber").value = KerriDisplay.nextSampleNumber();
+            render();
+        });
+
+        KerriDisplay.subscribe(render);
+        render();
+    </script>
+</body>
+</html>

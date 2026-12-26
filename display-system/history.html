@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Result History | Kerri Display System</title>
+    <link rel="stylesheet" href="css/display.css">
+</head>
+<body>
+    <header class="topbar">
+        <div>
+            <h1>Result history</h1>
+            <p>Accepted spectrometer results released to the shop floor</p>
+        </div>
+        <nav class="nav">
+            <a href="index.html">Overview</a>
+            <a href="sending.html">Sending station</a>
+            <a href="lab.html">Laboratory</a>
+            <a href="shopfloor.html">Shop-floor display</a>
+            <a class="active" href="history.html">History</a>
+        </nav>
+    </header>
+    <main class="wrap">
+        <section class="card">
+            <h2>Accepted results</h2>
+            <p class="lead">Each row is a result the laboratory confirmed and sent to the melt shop.</p>
+            <div id="tableWrap"></div>
+        </section>
+    </main>
+    <script src="js/store.js"></script>
+    <script>
+        function render() {
+            const history = KerriDisplay.load().history;
+            const wrap = document.getElementById("tableWrap");
+            if (!history.length) {
+                wrap.innerHTML = "<p class='lead'>No accepted results yet.</p>";
+                return;
+            }
+            wrap.innerHTML = "<table><thead><tr><th>Sample</th><th>Heat</th><th>Furnace</th><th>Grade</th><th>Decision</th><th>Time</th><th>Chemistry</th></tr></thead><tbody>" +
+                history.map(function (row) {
+                    const chem = Object.keys(row.values).map(function (el) {
+                        return el + " " + row.values[el];
+                    }).join(", ");
+                    const tone = row.decision === "GO AHEAD" ? "ok" : "bad";
+                    return "<tr><td>" + row.id + "</td><td>" + row.heat + "</td><td>" + row.furnace + "</td><td>" + row.grade +
+                        "</td><td><span class='pill " + tone + "'>" + row.decision + "</span></td><td>" +
+                        KerriDisplay.formatTime(row.acceptedAt) + "</td><td>" + chem + "</td></tr>";
+                }).join("") + "</tbody></table>";
+        }
+        KerriDisplay.subscribe(render);
+        render();
+    </script>
+</body>
+</html>
