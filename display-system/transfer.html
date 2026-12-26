@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lab to Shop-floor Transfer Design | Kerri Engineering Works</title>
+    <title>Spectrometer Result Transfer — Full Explanation | Kerri Engineering Works</title>
     <link rel="stylesheet" href="css/display.css">
 </head>
 <body>
     <header class="topbar">
         <div>
             <h1>Kerri Engineering Works</h1>
-            <p>Display system design — how the spectrometer result reaches the shop floor</p>
+            <p>Full explanation of the spectrometer result display system</p>
         </div>
         <nav class="nav">
             <a href="index.html">Overview</a>
@@ -24,74 +24,437 @@
 
     <main class="wrap design-page">
         <section class="card">
-            <p class="kicker">Brake India routing survey</p>
-            <h2>How the result moves from the laboratory to the shop floor</h2>
-            <p class="lead">The pneumatic line already carries the sample from the melt shop to the lab. After the spectrometer finishes, the chemistry has to travel back to the people waiting on the floor. This page covers that return path, the minimum shop-floor display, the transfer modes, and the questions still needed from the plant.</p>
+            <p class="kicker">For Kerri Engineering · Brakes India survey</p>
+            <h2>How the spectrometer result gets from the laboratory to the shop floor</h2>
+            <p class="lead">This note is written so it can be explained to a mechanical engineer. Every network word is defined in plain language. The aim is simple: after the lab spectrometer finishes, the melt shop must see the chemistry immediately and know whether to go ahead, correct the melt, or hold.</p>
             <div class="toc">
-                <a href="#transfer">1. Transfer path</a>
-                <a href="#display">2. Shop-floor display minimums</a>
-                <a href="#modes">3. Transfer modes</a>
-                <a href="#questions">4. Questions for the plant</a>
+                <a href="#problem">1. The problem</a>
+                <a href="#story">2. One sample, step by step</a>
+                <a href="#words">3. Words explained</a>
+                <a href="#why-not-tv">4. Why the floor needs its own screen</a>
+                <a href="#system">5. The recommended system</a>
+                <a href="#equipment">6. Equipment list</a>
+                <a href="#spectrometer">7. Getting the result out of the spectrometer</a>
+                <a href="#database">8. Why a database</a>
+                <a href="#network">9. Cable, LAN, and distance</a>
+                <a href="#display">10. Shop-floor display</a>
+                <a href="#modes">11. Transfer modes</a>
+                <a href="#failures">12. What if something fails</a>
+                <a href="#supply">13. What Kerri supplies</a>
+                <a href="#questions">14. Questions for the plant</a>
+                <a href="#explain">15. How to explain it in two minutes</a>
             </div>
         </section>
 
-        <section class="card" id="transfer">
-            <h2>1. How the information is transferred</h2>
-            <p class="lead">After the spark, the instrument PC already holds a digital result: sample number, grade, element values, and time. The display system carries that digital result to the shop floor.</p>
+        <section class="card" id="problem">
+            <h2>1. The problem, in plant language</h2>
+            <p>Kerri already knows the first half of this job. A hot metal sample is taken at the furnace or ladle. It is put into a carrier. The pneumatic tube carries that sample to the laboratory. In the lab the sample is ground and sparked on the spectrometer. The spectrometer tells the chemistry: carbon, silicon, manganese, and the other elements for that grade.</p>
+            <p>The second half is the missing half. The people on the melt shop are waiting. They cannot pour, or they cannot go to the next step, until they know the chemistry. Today that answer often comes late: a phone call, a printed slip, or a person walking back from the lab. While they wait, the metal is held, energy is used, and the heat can drift.</p>
+            <p>The display system is the return pipe for the result. The sample goes to the lab in the tube. The chemistry comes back on a screen.</p>
+            <div class="plain">
+                <strong>One sentence for the meeting:</strong>
+                Kerri already moves the sample to the lab. This system moves the spectrometer answer back to the shop floor, live, so the crew can go ahead.
+            </div>
+        </section>
 
+        <section class="card" id="story">
+            <h2>2. One sample, from furnace to go-ahead</h2>
+            <p class="lead">Follow one sample. This is the whole system.</p>
             <ol class="steps">
                 <li>
-                    <strong>Sending station creates the identity.</strong>
-                    Before the carrier leaves, the operator enters furnace, heat or ladle number, grade, and sample number. The same sample number is later typed or scanned on the spectrometer.
+                    <strong>The melt shop takes the sample.</strong>
+                    A coin or slug is poured from the furnace or ladle. This is the same sample Kerri’s conveying line already carries.
                 </li>
                 <li>
-                    <strong>Sample reaches the lab and is analysed.</strong>
-                    The lab prepares the coin sample and sparks it on the stationary OES. Brakes India is expected to use a decent foundry OES of this class, typically SPECTRO SPECTROMAXx / SPECTROLAB or Thermo ARL iSpark / 3460. The exact make is confirmed on the survey.
+                    <strong>The sending station gives the sample a name.</strong>
+                    Before the carrier is sent, the operator enters four facts: furnace, heat or ladle number, grade, and sample number. This is as important as putting the right sample in the carrier. A correct chemistry shown against the wrong heat is dangerous.
                 </li>
                 <li>
-                    <strong>Spectrometer exports the result.</strong>
-                    A good OES can send the finished result by TCP/IP, by writing an XML / ASCII / CSV file, or by serial RS-232. Printer output is the last resort.
+                    <strong>The tube carries the sample to the lab.</strong>
+                    This is Kerri’s existing mechanical system. Nothing in the display system replaces the tube, the blower, or the stations.
                 </li>
                 <li>
-                    <strong>A lab PC stores the result in a database.</strong>
-                    A dedicated Kerri PC is optional. Any reliable lab PC or small server can run a capture program and a database. The capture program reads the spectrometer export, checks that the sample number matches the dispatched sample, compares each element with the grade limits, and writes the result into the database.
+                    <strong>The lab prepares and sparks the sample.</strong>
+                    The lab receives the carrier, grinds the face, and sparks the sample on the spectrometer. The spectrometer is a laboratory instrument with its own computer. After the spark, that computer already has the numbers.
                 </li>
                 <li>
-                    <strong>The shop-floor display fetches the result.</strong>
-                    The display, or a small PC behind the display, reads the latest accepted result from that database over the plant LAN, or over a dedicated cable or radio if the plant has no LAN. TCP/IP works across the foundry. Distance only decides copper, switch, or fibre.
+                    <strong>The spectrometer hands the numbers out.</strong>
+                    The instrument computer can write the result as a file, send it on a cable, or send it on a network. The display system reads that result. It does not change how the spectrometer works.
                 </li>
                 <li>
-                    <strong>Shop-floor display shows the decision.</strong>
-                    The screen shows heat identity, chemistry, in-spec colours, and GO AHEAD, CORRECT THE MELT, or HOLD.
+                    <strong>A lab computer stores the result.</strong>
+                    A computer in the lab, which can be an existing lab PC or a small industrial PC, reads the result, checks the sample number, compares each element with the grade limits, and stores the result in a database. A database is simply a structured record book on the computer.
+                </li>
+                <li>
+                    <strong>The chemist confirms the result.</strong>
+                    The chemist checks that the sample on the bench is the same sample that was sent, and that the spark is good. Only then is the result marked accepted.
+                </li>
+                <li>
+                    <strong>The shop-floor screen reads the accepted result.</strong>
+                    The display on the melt shop asks the lab computer for the latest accepted result for that furnace. It then shows the chemistry and one clear decision: GO AHEAD, CORRECT THE MELT, or HOLD.
                 </li>
             </ol>
 
-            <div class="flow" aria-label="Transfer path from spectrometer to database to shop floor">
-                <div class="flow-box">Spectrometer PC<br><span>digital result</span></div>
-                <div class="flow-arrow">TCP/IP, file, or serial</div>
-                <div class="flow-box">Lab PC and database<br><span>store, match ID, check grade</span></div>
-                <div class="flow-arrow">display fetches result</div>
-                <div class="flow-box">Shop-floor display<br><span>live chemistry and decision</span></div>
+            <div class="flow-steps" aria-label="Sample goes to the lab; result is stored; display reads it back">
+                <div class="flow-box">1. Melt shop<br><span>Sample sent with heat number, by pneumatic tube</span></div>
+                <div class="flow-box">2. Laboratory<br><span>Spectrometer produces the chemistry</span></div>
+                <div class="flow-box">3. Lab computer<br><span>Accepted result stored in the database</span></div>
+                <div class="flow-box">4. Shop-floor display<br><span>Reads the result: GO AHEAD or correct the melt</span></div>
             </div>
+        </section>
 
-            <h3>Is a Kerri PC required?</h3>
-            <p>A separate Kerri PC is useful, and it is optional. The required pieces are a place to capture the spectrometer result, a database to store it, and a display that can read that database. Those jobs can sit on an existing lab PC, a plant server, or a small industrial PC. The shop-floor screen itself also needs a small computer if it is only a monitor. A simple LED board cannot fetch from a database on its own.</p>
+        <section class="card" id="words">
+            <h2>3. The words, explained for a mechanical engineer</h2>
+            <p class="lead">These are the only technical words needed to understand the system. Each one is compared with something already familiar on a plant.</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Word</th>
+                        <th>Plain meaning</th>
+                        <th>Plant comparison</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Spectrometer / OES</td>
+                        <td>The lab machine that sparks the metal sample and measures the elements.</td>
+                        <td>Like a test bench that gives a written report of chemistry.</td>
+                    </tr>
+                    <tr>
+                        <td>Spectrometer PC</td>
+                        <td>The computer that already sits with the spectrometer and shows the result on its own screen.</td>
+                        <td>The instrument’s own control panel and record book.</td>
+                    </tr>
+                    <tr>
+                        <td>PC / computer</td>
+                        <td>A machine that can run a program, store records, and talk to other machines.</td>
+                        <td>Like a PLC panel, but used here for records and screens, not for valves.</td>
+                    </tr>
+                    <tr>
+                        <td>Database</td>
+                        <td>A structured record book inside a computer. Each accepted result is one row: heat, sample, elements, decision, time.</td>
+                        <td>Like a bound lab register, except the shop-floor screen can read the latest page by itself.</td>
+                    </tr>
+                    <tr>
+                        <td>Capture program</td>
+                        <td>A small program that picks up the spectrometer result and writes it into the database.</td>
+                        <td>Like a clerk who copies the instrument reading into the register, automatically.</td>
+                    </tr>
+                    <tr>
+                        <td>Display / screen</td>
+                        <td>The large shop-floor monitor that shows the latest result to the waiting crew.</td>
+                        <td>Like a furnace board, but showing chemistry instead of temperature only.</td>
+                    </tr>
+                    <tr>
+                        <td>Cable / Ethernet</td>
+                        <td>A copper data cable, similar in idea to an instrument cable, used to carry computer messages.</td>
+                        <td>The pipe. The result travels inside it as electrical signals.</td>
+                    </tr>
+                    <tr>
+                        <td>LAN</td>
+                        <td>Local Area Network. The plant’s own internal computer network: cables, sockets, and switches already in the buildings.</td>
+                        <td>Like the plant compressed-air ring. If it already reaches lab and melt shop, we can use it.</td>
+                    </tr>
+                    <tr>
+                        <td>No LAN</td>
+                        <td>The plant has no computer cable between lab and shop floor.</td>
+                        <td>Then Kerri lays a dedicated pipe for this system only.</td>
+                    </tr>
+                    <tr>
+                        <td>TCP/IP</td>
+                        <td>The common language computers use to send a message from one machine to another. It is a set of rules, not a cable.</td>
+                        <td>Like agreeing that every result slip will be written in the same format. The cable is the pipe; TCP/IP is the language.</td>
+                    </tr>
+                    <tr>
+                        <td>Switch</td>
+                        <td>A small box that joins several network cables and passes messages to the right machine.</td>
+                        <td>Like a manifold or junction box on a pipe line.</td>
+                    </tr>
+                    <tr>
+                        <td>Fibre / optical fibre</td>
+                        <td>A cable that carries the message as light, not as electricity.</td>
+                        <td>Used when the run is long, or when furnaces and cranes would disturb a copper cable.</td>
+                    </tr>
+                    <tr>
+                        <td>Serial cable, RS-232 / RS-485</td>
+                        <td>An older, simpler data cable. RS-232 is short range. RS-485 can run farther.</td>
+                        <td>Like an old instrument signal cable between two panels.</td>
+                    </tr>
+                    <tr>
+                        <td>Wireless / radio</td>
+                        <td>The result travels by radio instead of cable.</td>
+                        <td>Useful only when a cable cannot be pulled. Melt-shop steel can weaken radio.</td>
+                    </tr>
+                    <tr>
+                        <td>Fetch / read</td>
+                        <td>The shop-floor screen asks the lab computer: “What is the latest accepted result for my furnace?”</td>
+                        <td>Like the floor calling the lab register and reading the latest page, automatically, every second.</td>
+                    </tr>
+                    <tr>
+                        <td>UPS</td>
+                        <td>A battery backup that keeps the computer and screen alive for a short power dip.</td>
+                        <td>Like a small inverter on a control panel.</td>
+                    </tr>
+                    <tr>
+                        <td>IP address</td>
+                        <td>The number that identifies one computer on the network, like a panel number.</td>
+                        <td>Needed so the display asks the correct lab computer.</td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="plain">
+                <strong>The two ideas that matter most:</strong>
+                A cable or plant network is only the path. The database is the place where the result is kept. The shop-floor screen does not need to watch the spectrometer. It only needs to read the latest accepted row from that record book.
+            </div>
+        </section>
 
-            <h3>Why put the result in a database</h3>
-            <p>The spectrometer writes or exports one result. The database keeps that result, the sample identity, the grade decision, and the history. The shop-floor display then asks the database for the latest result for its furnace or station. If the display is restarted, it can fetch the last result again. A second display can read the same database without a second link to the spectrometer.</p>
+        <section class="card" id="why-not-tv">
+            <h2>4. Why the floor needs its own result screen</h2>
+            <p>A natural first idea is to put a camera, or a duplicate of the spectrometer screen, on the melt shop. That looks simple. For this plant the floor needs its own result screen.</p>
+            <ul class="plain-list">
+                <li>The spectrometer screen is in the lab and is used by the chemist. The floor would see menus, calibration, and unfinished sparks, not a clean go-ahead.</li>
+                <li>If two furnaces are waiting, one lab screen cannot tell each crew which result is theirs.</li>
+                <li>The floor needs the heat number and the decision in large letters. A copy of the lab software is hard to read from five metres.</li>
+                <li>If the lab screen is busy with the next sample, the previous heat’s result disappears. The floor still needs the last accepted result.</li>
+                <li>Some spectrometer makers offer a remote view of their own screen. That can help inside the lab. It does not give Kerri control of grade limits, furnace routing, history, or a GO AHEAD banner.</li>
+            </ul>
+            <p>The correct method is: take the numbers out of the spectrometer, store them against the heat number, and show only what the floor needs.</p>
+        </section>
+
+        <section class="card" id="system">
+            <h2>5. The recommended system</h2>
+            <p>The recommended system has four working parts.</p>
+            <ol class="steps">
+                <li><strong>Sending-station entry.</strong> The operator enters furnace, heat, grade, and sample number before dispatch.</li>
+                <li><strong>Lab capture and database.</strong> A lab computer reads the spectrometer result, the chemist accepts it, and the result is stored.</li>
+                <li><strong>A path from lab to shop floor.</strong> Plant LAN if it exists. Otherwise a dedicated cable. Fibre if the run is long or noisy. Radio only if a cable cannot be pulled.</li>
+                <li><strong>Shop-floor display.</strong> A large industrial screen, with a small computer if the screen itself cannot read the database, showing status and the decision.</li>
+            </ol>
+
+            <h3>Is a special Kerri PC required?</h3>
+            <p>A computer is required. A special Kerri-branded PC is optional. The jobs are: capture the result, store it, and let the display read it. Those jobs can run on:</p>
+            <ul class="plain-list">
+                <li>an existing laboratory PC, if the plant allows it and the PC stays on during production;</li>
+                <li>a plant server, if IT will host the database;</li>
+                <li>a small industrial PC supplied by Kerri, which is the cleanest choice when the lab PC must not be touched.</li>
+            </ul>
+            <p>The spectrometer already has its own PC. That PC should stay dedicated to the instrument. The safer arrangement is a second computer beside it, or a permitted program on a lab office PC, that only reads the exported result.</p>
+
+            <h3>What the shop-floor unit must be able to do</h3>
+            <p>If the shop-floor unit is only a monitor, it needs a small computer behind it. That computer reads the database and draws the large screen. If the shop-floor unit is a simple LED element board, it cannot read a database by itself. Then a controller must feed the LED board. For a first Brakes India system, a large industrial monitor with a small PC is the clearer choice, because it can show heat number, status, chemistry, and the decision together.</p>
+        </section>
+
+        <section class="card" id="equipment">
+            <h2>6. Equipment list, and what each item does</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Item</th>
+                        <th>Where it sits</th>
+                        <th>What it does</th>
+                        <th>Must Kerri supply it?</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Sending-station keypad or small screen</td>
+                        <td>Melt shop, at the Kerri sending station</td>
+                        <td>Lets the operator enter furnace, heat, grade, and sample number before dispatch.</td>
+                        <td>Yes. This is part of the Kerri station.</td>
+                    </tr>
+                    <tr>
+                        <td>Spectrometer and its own PC</td>
+                        <td>Laboratory</td>
+                        <td>Produces the chemistry. Already owned by the plant.</td>
+                        <td>No. This remains the plant’s instrument.</td>
+                    </tr>
+                    <tr>
+                        <td>Lab computer and database</td>
+                        <td>Laboratory or nearby office</td>
+                        <td>Captures the result, stores it, keeps history, and answers the shop-floor screen.</td>
+                        <td>Yes, unless the plant already has a suitable PC or server.</td>
+                    </tr>
+                    <tr>
+                        <td>Lab confirmation screen</td>
+                        <td>Laboratory</td>
+                        <td>Lets the chemist accept or reject the spark before the floor is told to go ahead.</td>
+                        <td>Yes. This can be the same lab computer.</td>
+                    </tr>
+                    <tr>
+                        <td>Network cable, switch, or fibre</td>
+                        <td>Between lab and melt shop</td>
+                        <td>Carries the request and the result between the display and the database.</td>
+                        <td>Yes, unless a usable plant LAN already exists.</td>
+                    </tr>
+                    <tr>
+                        <td>Shop-floor display</td>
+                        <td>Sending station and/or furnace platform</td>
+                        <td>Shows live status, chemistry, and GO AHEAD / CORRECT THE MELT / HOLD.</td>
+                        <td>Yes.</td>
+                    </tr>
+                    <tr>
+                        <td>Small PC behind the display</td>
+                        <td>Behind or beside the shop-floor screen</td>
+                        <td>Reads the database and drives the large screen.</td>
+                        <td>Yes, if the display is a monitor.</td>
+                    </tr>
+                    <tr>
+                        <td>Hooter or beacon</td>
+                        <td>Near the shop-floor display</td>
+                        <td>Sounds or lights when a new accepted result arrives.</td>
+                        <td>Yes, if the plant wants it.</td>
+                    </tr>
+                    <tr>
+                        <td>UPS</td>
+                        <td>Lab computer and shop-floor display</td>
+                        <td>Keeps the last result visible during a short power dip.</td>
+                        <td>Yes.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="card" id="spectrometer">
+            <h2>7. How the result comes out of the spectrometer</h2>
+            <p>Brakes India foundries use a stationary spark spectrometer. Public plant notes describe a coin sample, grinding, and analysis of up to 28 elements. The exact make is not published. The usual machines in this class are SPECTRO SPECTROMAXx or SPECTROLAB, or Thermo ARL iSpark or older ARL 3460. On the survey, photograph the nameplate and the software title.</p>
+            <p>The make can wait. Every decent machine of this class already has a computer, and that computer can hand the result out. The survey only needs to find which door is available.</p>
+
+            <h3>Door 1 — network message, TCP/IP</h3>
+            <p>The spectrometer software is set to send the finished result to another computer. This is the cleanest method when the option is available. SPECTRO Spark Analyzer Pro can send by TCP/IP. Thermo OXSAS with the ARLcom option can also send by TCP/IP.</p>
+
+            <h3>Door 2 — result file</h3>
+            <p>The spectrometer writes a file after each analysis: XML, ASCII, or CSV. A CSV file is simply a table that Excel can open. The capture program watches the folder and, when a new file appears, reads it and stores it. This is very common and easy to prove on site: spark a sample, then look in the folder.</p>
+
+            <h3>Door 3 — serial cable</h3>
+            <p>Older instruments send the result on a serial cable, RS-232. This works over a short distance inside the lab. The capture computer must understand that instrument’s message format.</p>
+
+            <h3>Door 4 — printer output</h3>
+            <p>If the only live output is the report printer, the result can sometimes be copied from that print stream. This is a last resort. If the lab changes the print layout, the capture can break.</p>
+
+            <h3>Door 5 — typed entry, fallback only</h3>
+            <p>If the automatic door is down, the chemist can type the result. The history must mark it as manual. This keeps production moving. It is not the normal method, because typing can introduce errors.</p>
+
+            <div class="plain">
+                <strong>What to ask the lab in one visit:</strong>
+                Show us the spectrometer nameplate. Show us the software name. Spark a dummy sample. Show us where the result goes today: printer, file, screen only, or another computer.
+            </div>
+        </section>
+
+        <section class="card" id="database">
+            <h2>8. Why store the result in a database</h2>
+            <p>After the spectrometer finishes, the numbers exist for a moment on the instrument PC. If the shop floor only “listens” at that moment, a restarted screen, a second furnace display, or a later enquiry has nothing to read.</p>
+            <p>The database is the lab register for this system. Each accepted result is stored with:</p>
+            <ul class="plain-list">
+                <li>sample number, heat or ladle number, furnace, and grade;</li>
+                <li>the element values;</li>
+                <li>the grade limits used;</li>
+                <li>the decision: GO AHEAD, CORRECT THE MELT, or HOLD;</li>
+                <li>the time, and whether the chemist accepted it;</li>
+                <li>whether the values came automatically from the spectrometer or were typed.</li>
+            </ul>
+            <p>The shop-floor screen then does a simple job, repeated every second or whenever a new result is stored: read the latest accepted row for this furnace and show it. If the screen is switched off and on again, it reads the same row again. If a second screen is added at the pouring platform, it reads the same register. The spectrometer is left alone.</p>
+            <p>The database can be a small one on the lab PC. It does not need the internet. It does not need a large IT project. It needs to stay on, be backed up, and be reachable by the display.</p>
+        </section>
+
+        <section class="card" id="network">
+            <h2>9. Cable, LAN, distance, and “what if there is no network?”</h2>
+
+            <h3>TCP/IP works across the foundry</h3>
+            <p>TCP/IP is the language of the message. A spectrometer result is a small message: a few names and a few numbers. Once that message is on a working cable or plant network, it can cross a foundry. Distance leaves the language unchanged. Distance only decides what kind of path to lay.</p>
 
             <h3>If the plant already has a LAN</h3>
-            <p>The spectrometer PC, lab PC, database, and shop-floor display join the existing plant network. The display fetches a small data record and can do that across a foundry without changing the protocol.</p>
+            <p>A LAN is the plant’s internal computer network. If lab and melt shop are already connected, the lab computer and the shop-floor display can use that path. Kerri then needs permission from plant IT, fixed addresses for the computers, and a check that the lab computer and the display are allowed to talk to each other. The internet is not required. This system can run entirely inside the plant.</p>
 
             <h3>If the plant has no LAN</h3>
-            <p>Kerri installs a dedicated link. That cable or radio becomes a small private network used only for this display system. Copper is used up to 100 metres per run. A switch extends copper in 100 metre hops. Fibre is used for a long or electrically noisy route. Wireless is the fallback when a cable cannot be pulled. The display still fetches the result from the database over that private link.</p>
+            <p>Kerri lays a dedicated path used only for this display system. The display still reads the database. Only the path is new.</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Path</th>
+                        <th>When to use it</th>
+                        <th>Practical limit</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Copper Ethernet cable</td>
+                        <td>Short indoor run from lab to shop floor</td>
+                        <td>100 metres for one cable run</td>
+                    </tr>
+                    <tr>
+                        <td>Copper cable with a switch</td>
+                        <td>Longer indoor run</td>
+                        <td>Each hop up to 100 metres; the switch joins the hops</td>
+                    </tr>
+                    <tr>
+                        <td>Optical fibre</td>
+                        <td>Long run, outdoor run, or a route beside furnaces and cranes</td>
+                        <td>Hundreds of metres to kilometres</td>
+                    </tr>
+                    <tr>
+                        <td>Industrial radio</td>
+                        <td>Only when a cable cannot be pulled</td>
+                        <td>Depends on steel structures, walls, and line of sight</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p>For a Brakes India foundry, lab to melt shop is almost always inside these limits. The survey job is to walk the route, measure it, and see whether a plant network already exists.</p>
 
-            <div class="note">The capture program reads the exported result and leaves the spectrometer and laboratory method unchanged. The lab still confirms sample identity and spark quality before the result is written as accepted and shown on the floor.</div>
+            <div class="plain">
+                <strong>How to say this on site:</strong>
+                We are not asking the plant to build an IT system. We need a path from the lab computer to the shop-floor screen. If their network already provides that path, we use it. If it does not, we lay a cable, the same way we lay a pneumatic tube.
+            </div>
         </section>
 
         <section class="card" id="display">
-            <h2>2. Bare minimum requirements for the shop-floor display</h2>
-            <p class="lead">The display is a working tool on a hot, dusty melt shop. It has to be readable from a few metres, stay on through the shift, and never show a result against the wrong heat.</p>
+            <h2>10. What the shop-floor display must do</h2>
+            <p class="lead">The display is a working tool on a hot, dusty melt shop. The crew must understand it in one glance, from a few metres away, without touching it.</p>
+
+            <h3>What the crew must see</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Item</th>
+                        <th>Why it is required</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Sample number, heat or ladle, furnace, grade</td>
+                        <td>The crew must know the result belongs to the metal in front of them.</td>
+                    </tr>
+                    <tr>
+                        <td>Live status: in transit, in lab, analysing, result ready, hold</td>
+                        <td>While they wait, they must see that the sample is moving, not lost.</td>
+                    </tr>
+                    <tr>
+                        <td>Each controlled element and its limits</td>
+                        <td>The melter needs the actual chemistry, not only a pass or fail.</td>
+                    </tr>
+                    <tr>
+                        <td>Colour on each element</td>
+                        <td>Green inside limits, amber below minimum, red above maximum.</td>
+                    </tr>
+                    <tr>
+                        <td>One decision banner</td>
+                        <td>GO AHEAD, CORRECT THE MELT, or HOLD. This is the action.</td>
+                    </tr>
+                    <tr>
+                        <td>Last result held on screen</td>
+                        <td>After a result arrives, the screen must not go blank.</td>
+                    </tr>
+                    <tr>
+                        <td>Hooter or beacon</td>
+                        <td>The crew should not have to stare at the screen while waiting.</td>
+                    </tr>
+                    <tr>
+                        <td>LINK LOST warning</td>
+                        <td>If the path to the lab computer fails, the last good result stays up and the screen says the link is lost.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Bare minimum hardware requirements</h3>
             <table>
                 <thead>
                     <tr>
@@ -105,70 +468,49 @@
                         <td>Large characters, high contrast, readable from 3 to 5 metres in shop lighting.</td>
                     </tr>
                     <tr>
-                        <td>Identity</td>
-                        <td>Always show sample number, heat or ladle number, furnace, and grade with the result.</td>
-                    </tr>
-                    <tr>
-                        <td>Chemistry</td>
-                        <td>Show the controlled elements for that grade, with the plant min and max limits.</td>
-                    </tr>
-                    <tr>
-                        <td>Decision</td>
-                        <td>One clear banner: GO AHEAD, CORRECT THE MELT, or HOLD.</td>
-                    </tr>
-                    <tr>
-                        <td>Colour rule</td>
-                        <td>Green inside limits, amber below minimum, red above maximum.</td>
-                    </tr>
-                    <tr>
-                        <td>Live status</td>
-                        <td>Show sample in transit, in lab, analysing, result ready, or hold. The floor must see progress while waiting.</td>
-                    </tr>
-                    <tr>
-                        <td>Last result held</td>
-                        <td>Keep the last accepted result on screen until the next sample for that station is dispatched.</td>
-                    </tr>
-                    <tr>
-                        <td>New-result alert</td>
-                        <td>Hooter or beacon when a new accepted result arrives, so the crew need not stare at the screen.</td>
-                    </tr>
-                    <tr>
-                        <td>Link-lost warning</td>
-                        <td>If the lab link drops, keep the last good result and show a clear LINK LOST warning.</td>
-                    </tr>
-                    <tr>
                         <td>Industrial build</td>
-                        <td>Display and enclosure suitable for heat, dust, and continuous 24-hour operation, mounted as industrial shop-floor equipment.</td>
+                        <td>Display and enclosure suitable for heat, dust, and continuous 24-hour operation.</td>
+                    </tr>
+                    <tr>
+                        <td>Computer behind the screen</td>
+                        <td>A monitor needs a small PC that can read the lab database and refresh the screen.</td>
                     </tr>
                     <tr>
                         <td>Power</td>
-                        <td>Stable supply with UPS so a short power dip does not blank the last result.</td>
+                        <td>Stable supply with UPS so a short dip does not blank the last result.</td>
                     </tr>
                     <tr>
                         <td>Mounting</td>
                         <td>Fixed at the sending station or furnace platform, facing the waiting crew, protected from splash and impact.</td>
                     </tr>
                     <tr>
-                        <td>No floor typing</td>
-                        <td>The shop-floor screen is for viewing. Sample identity is entered at the sending station, not on the display.</td>
+                        <td>Viewing only</td>
+                        <td>The shop-floor screen is for reading. Heat and sample numbers are entered at the sending station.</td>
                     </tr>
                     <tr>
-                        <td>One screen per station</td>
-                        <td>If more than one furnace or sending station is waiting, each needs its own display, and the result must be routed by furnace or station ID.</td>
+                        <td>One screen per waiting station</td>
+                        <td>If two furnaces wait separately, each needs its own display, and the result must be routed by furnace.</td>
                     </tr>
                     <tr>
                         <td>Fetch from the database</td>
-                        <td>The display, or a small PC behind it, must be able to read the latest result from the lab database and refresh when a new accepted result arrives.</td>
+                        <td>The display computer must read the latest accepted result and refresh when a new one arrives.</td>
                     </tr>
                 </tbody>
             </table>
+
+            <h3>Decision rules</h3>
+            <ul class="plain-list">
+                <li><strong>GO AHEAD</strong> — every controlled element is inside the grade limits, and the lab has accepted the result.</li>
+                <li><strong>CORRECT THE MELT</strong> — the lab has accepted the result, and one or more elements are outside limits.</li>
+                <li><strong>HOLD</strong> — the spark was rejected, the sample identity does not match, or the result is incomplete. The floor must not proceed.</li>
+            </ul>
         </section>
 
         <section class="card" id="modes">
-            <h2>3. Transfer modes, with pros and cons</h2>
-            <p class="lead">Two hops are involved. First the result leaves the spectrometer PC and is stored in the lab database. Then the shop-floor display fetches that result. The tables below cover both.</p>
+            <h2>11. Transfer modes, with pros and cons</h2>
+            <p class="lead">There are two journeys. First the result leaves the spectrometer and is stored. Then the shop-floor screen reads the stored result.</p>
 
-            <h3>A. From spectrometer PC to lab PC and database</h3>
+            <h3>A. From spectrometer to lab computer and database</h3>
             <table>
                 <thead>
                     <tr>
@@ -180,28 +522,28 @@
                 <tbody>
                     <tr>
                         <td>TCP/IP from spectrometer software</td>
-                        <td>Fast, automatic, modern, easy to supervise. SPECTRO Spark Analyzer Pro and Thermo OXSAS / ARLcom both support this.</td>
-                        <td>Needs the export option enabled, and the spectrometer PC must allow a local network connection to the lab PC that stores the database.</td>
+                        <td>Automatic and fast. The result arrives as soon as the spark is finished. SPECTRO and Thermo instruments commonly support this.</td>
+                        <td>The export option must be switched on. The spectrometer PC must be allowed to send to the lab computer.</td>
                     </tr>
                     <tr>
-                        <td>Result file drop (XML, ASCII, CSV)</td>
-                        <td>Simple and widely available. The capture program watches a folder and writes each new file into the database. Easy to keep a copy of every result.</td>
-                        <td>Slightly slower than a live socket. Folder path and file format must stay fixed. A stuck file share can delay the floor.</td>
+                        <td>Result file, XML / ASCII / CSV</td>
+                        <td>Simple to prove on site. Easy to keep a copy of every file. Widely available.</td>
+                        <td>A little slower than a live message. The folder path must stay fixed.</td>
                     </tr>
                     <tr>
                         <td>Serial RS-232</td>
-                        <td>Works on older instruments. Independent of the plant LAN. Reliable over a short lab cable.</td>
-                        <td>Short distance, one device per port, slower, and the telegram format differs by make.</td>
+                        <td>Works on older instruments. Uses a short cable inside the lab.</td>
+                        <td>Short distance. The message format differs by make.</td>
                     </tr>
                     <tr>
-                        <td>Printer-port capture</td>
-                        <td>Can work when the only live output is the report printer.</td>
-                        <td>Fragile. Layout changes break parsing. Poor choice for a go-ahead decision.</td>
+                        <td>Printer capture</td>
+                        <td>Can work when the printer is the only live output.</td>
+                        <td>Fragile. A change in print layout can break it. Poor choice for a go-ahead decision.</td>
                     </tr>
                     <tr>
-                        <td>Manual entry on the lab console</td>
-                        <td>Keeps the floor informed if the automatic link is down.</td>
-                        <td>Typing errors. Must be marked as manual on the history log. Use only as fallback.</td>
+                        <td>Manual typing</td>
+                        <td>Keeps the floor informed if the automatic path is down.</td>
+                        <td>Typing errors. Use only as fallback, and mark it as manual.</td>
                     </tr>
                 </tbody>
             </table>
@@ -217,71 +559,165 @@
                 </thead>
                 <tbody>
                     <tr>
-                        <td>Existing plant LAN, TCP/IP</td>
-                        <td>Uses cable and switches already in the plant. Easy to add a second display. Distance is handled by the existing network.</td>
-                        <td>Needs IT permission, IP addresses, and a stable plant network. Lab and shop floor must be allowed to talk.</td>
+                        <td>Existing plant LAN</td>
+                        <td>Uses cable already in the plant. Easy to add a second display. Distance is already handled.</td>
+                        <td>Needs IT permission and a stable plant network.</td>
                     </tr>
                     <tr>
                         <td>Dedicated Ethernet cable</td>
-                        <td>Works when there is no LAN. Simple, fast, and private to this system. TCP/IP still runs on the cable.</td>
-                        <td>Copper is limited to 100 metres per run. Cable must be pulled and protected on the shop floor.</td>
+                        <td>Works when there is no LAN. Simple and private to this system.</td>
+                        <td>One copper run is limited to 100 metres. The cable must be protected on the shop floor.</td>
                     </tr>
                     <tr>
                         <td>Ethernet with a switch</td>
-                        <td>Extends a copper route beyond 100 metres. Can feed more than one display.</td>
-                        <td>Needs a powered switch in a protected location. Still depends on a cable route.</td>
+                        <td>Extends copper beyond 100 metres. Can feed more than one display.</td>
+                        <td>Needs a powered switch in a protected place.</td>
                     </tr>
                     <tr>
                         <td>Optical fibre</td>
-                        <td>Covers long routes. Immune to furnace and crane electrical noise. Good for outdoor or gallery runs.</td>
-                        <td>Higher material and termination cost. Needs media converters and careful handling.</td>
+                        <td>Long runs. Not disturbed by furnace or crane electrical noise.</td>
+                        <td>Higher cost. Needs proper termination.</td>
                     </tr>
                     <tr>
                         <td>RS-485 serial cable</td>
-                        <td>Long copper run, simple, proven on older LED boards. Works without Ethernet on the floor.</td>
-                        <td>Less flexible for rich screens and history. Harder to add extra displays later than Ethernet.</td>
+                        <td>Proven on older LED boards. Can run farther than RS-232.</td>
+                        <td>Less flexible for a full screen and history. Harder to add displays later than Ethernet.</td>
                     </tr>
                     <tr>
                         <td>Industrial wireless</td>
-                        <td>No long cable pull. Useful where the route crosses a road, crane bay, or finished floor.</td>
-                        <td>Melt-shop steel, furnaces, and cranes can drop the link. Needs industrial radios, a survey of the path, and a fallback plan.</td>
+                        <td>No long cable pull. Useful across a road or finished floor.</td>
+                        <td>Melt-shop steel and cranes can drop the link. Needs a path survey and a fallback.</td>
                     </tr>
                     <tr>
-                        <td>Vendor screen mirror / Web App</td>
-                        <td>Quick way to show the lab screen on another device in the same room or nearby Wi-Fi.</td>
-                        <td>Shows the lab screen only. Furnace routing and Kerri grade logic stay outside this option, so it is a poor main shop-floor system.</td>
+                        <td>Vendor screen mirror</td>
+                        <td>Quick way to show the lab screen on another device nearby.</td>
+                        <td>Shows the lab screen only. It does not route by furnace or give Kerri’s go-ahead logic.</td>
                     </tr>
                 </tbody>
             </table>
 
             <div class="recommend">
                 <h3>Recommended first choice</h3>
-                <p>Capture the spectrometer result by TCP/IP or file export and store it in a database on a lab PC or server. Let the shop-floor display fetch the latest accepted result from that database. Use the plant LAN if one exists. If no LAN exists, pull a dedicated cable: copper for a short route, fibre for a long or noisy route. Use industrial wireless only when the survey shows that cabling cannot be done.</p>
+                <p>Read the spectrometer result by TCP/IP or by file, and store it in a database on a lab computer. Let the shop-floor display read the latest accepted result from that database. Use the plant LAN if it already reaches both places. If it does not, lay a dedicated cable: copper for a short run, fibre for a long or noisy run. Use radio only when the survey shows that a cable cannot be pulled.</p>
             </div>
         </section>
 
+        <section class="card" id="failures">
+            <h2>12. What happens if something fails</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Failure</th>
+                        <th>What the system should do</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Heat or sample number not entered</td>
+                        <td>The carrier should not be treated as identified. Dispatch identity must be completed first.</td>
+                    </tr>
+                    <tr>
+                        <td>Sample delayed or not received in the lab</td>
+                        <td>The shop-floor screen stays on SAMPLE IN TRANSIT. The lab can mark the sample as not received.</td>
+                    </tr>
+                    <tr>
+                        <td>Spectrometer export fails</td>
+                        <td>The chemist can type the result. The screen shows that the result was entered manually.</td>
+                    </tr>
+                    <tr>
+                        <td>Spark rejected</td>
+                        <td>The screen shows HOLD. The floor must not go ahead. The lab re-sparks.</td>
+                    </tr>
+                    <tr>
+                        <td>Shop-floor screen or cable fails</td>
+                        <td>The result stays in the database. When the screen returns, it reads the last accepted result again. The lab sees that the display is offline.</td>
+                    </tr>
+                    <tr>
+                        <td>Short power dip</td>
+                        <td>UPS keeps the lab computer and the display alive. History stays on disk.</td>
+                    </tr>
+                    <tr>
+                        <td>Result out of grade</td>
+                        <td>The screen shows CORRECT THE MELT. GO AHEAD is not shown.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="card" id="supply">
+            <h2>13. What Kerri supplies, and what stays with the plant</h2>
+            <div class="grid-2">
+                <div>
+                    <h3>Kerri supplies</h3>
+                    <ul class="plain-list">
+                        <li>Sending-station identity entry, fitted with the conveying station</li>
+                        <li>Lab capture program, confirmation screen, and database</li>
+                        <li>Lab computer, if the plant does not already have a suitable one</li>
+                        <li>Shop-floor display, mounting, and the small PC behind the screen</li>
+                        <li>Cable, fibre, or radio path from lab to shop floor</li>
+                        <li>Hooter or beacon, if required</li>
+                        <li>UPS for the computers and display</li>
+                        <li>Installation, trial with live samples, and operator training</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>The plant keeps</h3>
+                    <ul class="plain-list">
+                        <li>The spectrometer and its own computer</li>
+                        <li>Sample preparation: cut, grind, spark</li>
+                        <li>Official grade limits from metallurgy / quality</li>
+                        <li>Permission to use the plant LAN, if that path is chosen</li>
+                        <li>The decision on whether the chemist must accept every result before go-ahead</li>
+                    </ul>
+                </div>
+            </div>
+            <p>Kerri’s new scope is the return path of the result. The pneumatic line remains the sample path. The spectrometer remains the measuring instrument.</p>
+        </section>
+
         <section class="card" id="questions">
-            <h2>4. Questions that need answers from the plant</h2>
-            <p class="lead">These answers size the lab PC, database, cable, and display. They do not change the basic transfer path.</p>
+            <h2>14. Questions that need answers from Brakes India</h2>
+            <p class="lead">These answers decide the cable, the computer, and the number of screens. The basic method stays the same: store the result, then let the display read it.</p>
             <ol class="questions">
-                <li>Which Brakes India plant and shop is this first line for: Sholinghur, Naidupeta, or another unit?</li>
-                <li>What is the spectrometer make, model, and software name on the laboratory PC?</li>
-                <li>Can the spectrometer already export results by TCP/IP, file, or serial? Is that export switched on today?</li>
-                <li>Is the spectrometer PC already connected to a plant LAN?</li>
-                <li>Is there a LAN between the laboratory and the melt-shop sending station or furnace platform?</li>
-                <li>If there is no LAN, can a cable be pulled from lab to shop floor? What is the route length?</li>
-                <li>Does the route run outdoors, across a crane bay, or beside furnaces where fibre would be safer than copper?</li>
-                <li>How many furnaces, sending stations, and shop-floor displays are required?</li>
-                <li>Where exactly should each display hang, and from how far must the crew read it?</li>
-                <li>Which grades and elements must appear, and what are the official min and max limits?</li>
-                <li>Must the chemist confirm every result before the floor is told to go ahead?</li>
-                <li>Does the plant already store spectrometer results in a LIMS or quality system that this display must also feed?</li>
+                <li>Which plant and shop is this first line for: Sholinghur, Naidupeta, or another unit?</li>
+                <li>What is written on the spectrometer nameplate, and what is the software name on its PC?</li>
+                <li>After a spark, where does the result go today: screen only, printer, file, or another computer?</li>
+                <li>Can the spectrometer send the result by TCP/IP, file, or serial cable? Is that already switched on?</li>
+                <li>Is the spectrometer PC already connected to a plant network?</li>
+                <li>Is there already a plant network cable between the laboratory and the melt-shop sending station or furnace platform?</li>
+                <li>If there is no network, can a cable be pulled? What is the route length, and does it go outdoors or beside furnaces?</li>
+                <li>How many furnaces, sending stations, and displays are required?</li>
+                <li>Where should each display hang, and from how far must the crew read it?</li>
+                <li>Which grades and elements must appear, and what are the official minimum and maximum limits?</li>
+                <li>Must the chemist accept every result before the floor is told to go ahead?</li>
+                <li>Does the plant already store spectrometer results in a quality system that this display must also feed?</li>
                 <li>Is a hooter or beacon required when a new result arrives?</li>
-                <li>Who will own the network link after commissioning: plant IT, laboratory, or maintenance?</li>
-                <li>Can an existing lab PC or plant server host the result database, or should Kerri supply a dedicated PC?</li>
-                <li>Will the shop-floor display be a monitor with a small PC, or a simple LED board that cannot fetch from a database by itself?</li>
+                <li>Can an existing lab PC or plant server hold the database, or should Kerri supply the computer?</li>
+                <li>Will the shop floor use a large monitor with a small PC, or a simple LED board?</li>
+                <li>Who will look after the lab computer and the cable after commissioning: laboratory, maintenance, or plant IT?</li>
             </ol>
         </section>
+
+        <section class="card" id="explain">
+            <h2>15. How to explain this in two minutes</h2>
+            <div class="plain">
+                <p>We already send the sample from the melt shop to the lab in the pneumatic tube. The spectrometer then knows the chemistry, but the people at the furnace are still waiting.</p>
+                <p>This system takes those spectrometer numbers, stores them against the heat number in a lab computer, and shows them on a large screen at the melt shop. The screen says GO AHEAD, CORRECT THE MELT, or HOLD.</p>
+                <p>The system can run entirely inside the plant, without the internet. We need a path from the lab computer to that screen. If the plant already has a computer network, we use it. If that path is missing, we lay a cable, the same way we lay a tube. Distance only decides whether that cable is ordinary copper or fibre.</p>
+                <p>A special extra PC is optional. We do need a computer to store the results, and a screen that can read them. The spectrometer itself stays as it is.</p>
+            </div>
+        </section>
     </main>
+    <script>
+        document.querySelectorAll(".design-page table").forEach(function (table) {
+            var headers = Array.prototype.map.call(table.querySelectorAll("th"), function (th) {
+                return th.textContent.trim();
+            });
+            Array.prototype.forEach.call(table.querySelectorAll("tbody tr"), function (tr) {
+                Array.prototype.forEach.call(tr.children, function (td, index) {
+                    td.setAttribute("data-label", headers[index] || "");
+                });
+            });
+        });
+    </script>
 </body>
 </html>

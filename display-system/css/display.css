@@ -225,6 +225,21 @@ body.shopfloor {
 .design-page .card h2 { font-size: 24px; }
 .design-page h3 { font-size: 16px; margin: 20px 0 8px; }
 .design-page p { margin-bottom: 12px; line-height: 1.6; }
+.plain, .plain-list { margin: 12px 0; }
+.plain {
+    padding: 14px 16px;
+    background: #eef5fc;
+    border-radius: 10px;
+}
+.plain p:last-child { margin-bottom: 0; }
+.plain-list { padding-left: 22px; }
+.plain-list li { margin: 0 0 8px; line-height: 1.55; }
+.flow-steps {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin: 20px 0 8px;
+}
 .kicker {
     color: var(--primary);
     font-size: 12px;
@@ -270,6 +285,7 @@ body.shopfloor {
 }
 .design-page table { margin-top: 8px; }
 .design-page td, .design-page th { vertical-align: top; }
+.design-page .card { overflow-x: auto; }
 .recommend {
     margin-top: 18px;
     padding: 14px 16px;
@@ -279,7 +295,22 @@ body.shopfloor {
 .recommend h3 { margin-top: 0; }
 
 @media (max-width: 900px) {
-    .grid-2, .home-cards, .identity, .chem-grid, .elements, .row, .flow { grid-template-columns: 1fr; }
+    .grid-2, .home-cards, .identity, .chem-grid, .elements, .row, .flow, .flow-steps { grid-template-columns: 1fr; }
     .status-banner .value { font-size: 32px; }
     .flow-arrow { max-width: none; }
+    .design-page table,
+    .design-page tbody,
+    .design-page tr,
+    .design-page td { display: block; width: 100%; }
+    .design-page thead { display: none; }
+    .design-page tr { border-bottom: 1px solid var(--line); padding: 12px 0; }
+    .design-page td { border: 0; padding: 4px 0; }
+    .design-page td::before {
+        content: attr(data-label);
+        display: block;
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--muted);
+        margin-bottom: 2px;
+    }
 }

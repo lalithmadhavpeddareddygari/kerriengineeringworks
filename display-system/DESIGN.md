@@ -49,11 +49,13 @@ Operator HMI                  Sample prep
   furnace / heat / grade      Spectrometer (OES)
   sample number                    |
                                    v
-                              Result gateway  ---- plant LAN ---->  Industrial display
-                              Grade check                           GO / TRIM / HOLD
-                              Result server                         Chemistry + heat ID
-                              History log                           Hooter on new result
+                              Lab computer + database  ---- path ---->  Industrial display
+                              Capture + grade check                    GO / CORRECT / HOLD
+                              History log                              Chemistry + heat ID
+                                                                       Hooter on new result
 ```
+
+The path from lab to shop floor can be the plant LAN, a dedicated Ethernet cable, fibre, or radio if a cable cannot be pulled. TCP/IP is the message language. Distance only decides which path to lay. If the plant has no LAN, Kerri lays a dedicated path.
 
 ### 3.1 Blocks
 
@@ -61,14 +63,15 @@ Operator HMI                  Sample prep
 | --- | --- | --- |
 | Sending-station HMI | Melt / foundry floor | Create the sample identity before dispatch |
 | Lab console | Laboratory | Confirm arrival, watch analysis status, accept or reject the spark |
-| Spectrometer gateway | Next to the spectrometer PC | Capture the result automatically from file, serial, TCP, or print output |
-| Result server | Lab or plant server room | Store results, apply grade limits, route each result to the correct display |
+| Lab computer and database | Laboratory or nearby office | Capture the spectrometer result, store accepted results, apply grade limits, and answer the shop-floor display |
 | Shop-floor display | Sending station and/or furnace platform | Large live view of status and chemistry |
 | History / supervisor view | Lab or office | Search past heats, reprints, audit |
 
-### 3.2 Why a gateway, not a direct spectrometer-to-TV link
+A dedicated Kerri PC is optional. The capture, database, and display-read jobs can run on an existing lab PC, a plant server, or a small industrial PC supplied by Kerri.
 
-Spectrometer makes and software differ from plant to plant. A gateway lets Kerri connect to whichever instrument Brake India already has, without depending on one vendor’s remote-display option. The same gateway can later feed a second screen, a printer, or the plant quality system.
+### 3.2 Why the floor needs its own result screen
+
+Spectrometer makes and software differ from plant to plant. The lab computer reads whichever export the instrument already provides. The shop floor then sees only the heat number, chemistry, and decision. A copied lab screen cannot route results by furnace, hold the last accepted result, or show a large GO AHEAD banner.
 
 ---
 
@@ -146,13 +149,13 @@ The prototype uses representative grey-iron and SG-iron windows for demonstratio
 
 Recommended first installation:
 
-- Industrial PC or fanless gateway beside the spectrometer
-- Result server on the plant LAN, or the same gateway if the plant is small
-- One industrial display at the sending station, readable in shop lighting
+- Lab computer and database, using an existing lab PC, a plant server, or a Kerri-supplied industrial PC
+- One industrial display at the sending station, readable in shop lighting, with a small PC behind the screen if the display is a monitor
 - Optional second display at the furnace / pouring platform
-- Wired Ethernet wherever the route allows
-- Isolated plant network; no internet connection required for operation
-- UPS on gateway, server, and shop-floor display
+- Plant LAN if it already reaches lab and melt shop; otherwise a dedicated cable
+- Copper Ethernet for a short indoor run; a switch to join 100-metre copper hops; fibre for a long, outdoor, or electrically noisy route
+- Isolated plant network; the system can run entirely inside the plant
+- UPS on the lab computer and shop-floor display
 
 Wireless can be used where cabling is impractical, but the design should prefer cable on a foundry floor.
 
@@ -162,7 +165,7 @@ If the plant has more than one sending station, each station gets its own displa
 
 ## 9. Interfaces to the spectrometer
 
-The gateway will support the interfaces commonly available on foundry OES instruments. The survey must record which one this plant’s spectrometer actually provides.
+The lab computer will support the interfaces commonly available on foundry OES instruments. The survey must record which one this plant’s spectrometer actually provides.
 
 1. Result file drop (CSV / XML / TXT) from the spectrometer PC
 2. Serial RS-232 / RS-485
@@ -190,8 +193,8 @@ The lab console also allows manual entry as a fallback if the automatic link is 
 ## 11. What Kerri supplies
 
 - Sending-station sample identity HMI, integrated with the conveying station
-- Lab console and spectrometer gateway
-- Result server software and grade master
+- Lab console, capture program, database, and grade master
+- Lab computer, if the plant does not already have a suitable one
 - Shop-floor display hardware and mounting
 - Cabling / network design between lab and shop floor
 - Installation, commissioning, and operator training
@@ -206,6 +209,7 @@ The spectrometer itself remains the plant’s laboratory instrument. Kerri’s s
 The files in `display-system/` are a working demonstration of the operating cycle:
 
 - `index.html` — overview and links
+- `transfer.html` — full plain-language explanation of how the result moves from lab to shop floor
 - `sending.html` — melt-shop sending station
 - `lab.html` — laboratory console
 - `shopfloor.html` — live shop-floor display
@@ -213,7 +217,7 @@ The files in `display-system/` are a working demonstration of the operating cycl
 
 Open two or three windows side by side. Dispatch a sample on the sending station, receive and analyse it in the lab, and watch the shop-floor display change live.
 
-The prototype uses the browser’s local storage so the screens can talk to each other on one computer. The plant system will use the gateway, result server, and industrial displays described above.
+The prototype uses the browser’s local storage so the screens can talk to each other on one computer. The plant system will use the lab computer, database, path from lab to shop floor, and industrial displays described above.
 
 ---
 
