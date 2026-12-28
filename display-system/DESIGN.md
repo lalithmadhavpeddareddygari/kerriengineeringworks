@@ -55,7 +55,7 @@ Operator HMI                  Sample prep
                                                                        Hooter on new result
 ```
 
-The path from lab to shop floor can be the plant LAN, a dedicated Ethernet cable, fibre, or radio if a cable cannot be pulled. TCP/IP is the message language. Distance only decides which path to lay. If the plant has no LAN, Kerri lays a dedicated path.
+The path from lab to shop floor can be the plant LAN, a dedicated Ethernet cable, fibre, RS-485, plant Wi-Fi, a private radio bridge, an existing PLC or SCADA network, or mobile data as a last path. TCP/IP is the message language. A plant LAN is one option. If the plant has no LAN, Kerri can still join the lab computer and the display by one of the other paths.
 
 ### 3.1 Blocks
 
@@ -152,12 +152,13 @@ Recommended first installation:
 - Lab computer and database, using an existing lab PC, a plant server, or a Kerri-supplied industrial PC
 - One industrial display at the sending station, readable in shop lighting, with a small PC behind the screen if the display is a monitor
 - Optional second display at the furnace / pouring platform
-- Plant LAN if it already reaches lab and melt shop; otherwise a dedicated cable
+- Plant LAN if it already reaches lab and melt shop
+- If there is no LAN: dedicated copper Ethernet, copper with a switch, optical fibre, RS-485, plant Wi-Fi, private radio bridge, existing PLC or SCADA network, or mobile 4G / 5G as a last path
 - Copper Ethernet for a short indoor run; a switch to join 100-metre copper hops; fibre for a long, outdoor, or electrically noisy route
-- Isolated plant network; the system can run entirely inside the plant
+- Isolated plant path wherever possible; the system can run entirely inside the plant
 - UPS on the lab computer and shop-floor display
 
-Wireless can be used where cabling is impractical, but the design should prefer cable on a foundry floor.
+Wireless can be used where cabling is impractical, but the design should prefer cable on a foundry floor. A backup radio path can be added if the floor must keep seeing results when the main path fails.
 
 If the plant has more than one sending station, each station gets its own display, and the result is routed by furnace / station ID.
 
@@ -233,5 +234,5 @@ These do not change the architecture. They size the hardware and the spectromete
 6. Grade list and official min / max limits
 7. Whether the floor wants chemistry only, or also alloy-addition advice
 8. Whether lab confirmation is mandatory before go-ahead
-9. Existing plant LAN availability between lab and melt shop
+9. Existing plant LAN, Wi-Fi, or control-network availability between lab and melt shop, and which no-LAN path the plant will allow
 10. Preferred display type: industrial monitor, or large LED element board

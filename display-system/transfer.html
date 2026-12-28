@@ -36,7 +36,7 @@
                 <a href="#equipment">6. Equipment list</a>
                 <a href="#spectrometer">7. Getting the result out of the spectrometer</a>
                 <a href="#database">8. Why a database</a>
-                <a href="#network">9. Cable, LAN, and distance</a>
+                <a href="#network">9. Paths with LAN and without LAN</a>
                 <a href="#display">10. Shop-floor display</a>
                 <a href="#modes">11. Transfer modes</a>
                 <a href="#failures">12. What if something fails</a>
@@ -157,8 +157,33 @@
                     </tr>
                     <tr>
                         <td>No LAN</td>
-                        <td>The plant has no computer cable between lab and shop floor.</td>
-                        <td>Then Kerri lays a dedicated pipe for this system only.</td>
+                        <td>The plant has no shared computer network between lab and shop floor.</td>
+                        <td>Kerri can still join the two places with a dedicated cable, fibre, serial line, or radio. A plant LAN is one option, not the only option.</td>
+                    </tr>
+                    <tr>
+                        <td>Dedicated cable</td>
+                        <td>A cable laid only for this display system, joining the lab computer to the shop-floor screen.</td>
+                        <td>Like a private pneumatic tube used by one line only. It does not need the plant’s shared network.</td>
+                    </tr>
+                    <tr>
+                        <td>Wi-Fi</td>
+                        <td>A local radio network inside the plant. Computers talk without a cable between them.</td>
+                        <td>Like a walkie-talkie between lab and floor. Useful when a cable is hard to pull. Steel can weaken it.</td>
+                    </tr>
+                    <tr>
+                        <td>Radio bridge</td>
+                        <td>Two radio units, one at the lab and one at the melt shop, making a private wireless path.</td>
+                        <td>Like a private radio link between two cabins. Used when a cable cannot cross a road or yard.</td>
+                    </tr>
+                    <tr>
+                        <td>Industrial control network</td>
+                        <td>The plant’s existing PLC or SCADA network, if it already joins lab and melt shop.</td>
+                        <td>Like using an existing instrument trunking route, if the plant allows this display to ride on it.</td>
+                    </tr>
+                    <tr>
+                        <td>Mobile data, 4G / 5G</td>
+                        <td>A phone-network modem at each end, sending the result through the mobile operator.</td>
+                        <td>Like sending the result by mobile phone. Possible as a last path. Needs signal, a SIM, and plant permission.</td>
                     </tr>
                     <tr>
                         <td>TCP/IP</td>
@@ -227,7 +252,7 @@
             <ol class="steps">
                 <li><strong>Sending-station entry.</strong> The operator enters furnace, heat, grade, and sample number before dispatch.</li>
                 <li><strong>Lab capture and database.</strong> A lab computer reads the spectrometer result, the chemist accepts it, and the result is stored.</li>
-                <li><strong>A path from lab to shop floor.</strong> Plant LAN if it exists. Otherwise a dedicated cable. Fibre if the run is long or noisy. Radio only if a cable cannot be pulled.</li>
+                <li><strong>A path from lab to shop floor.</strong> Plant LAN if it exists. If there is no LAN, use a dedicated copper cable, fibre, serial cable, plant Wi-Fi, a private radio bridge, or another path listed in section 9.</li>
                 <li><strong>Shop-floor display.</strong> A large industrial screen, with a small computer if the screen itself cannot read the database, showing status and the decision.</li>
             </ol>
 
@@ -281,10 +306,10 @@
                         <td>Yes. This can be the same lab computer.</td>
                     </tr>
                     <tr>
-                        <td>Network cable, switch, or fibre</td>
+                        <td>Path equipment: cable, switch, fibre, serial line, Wi-Fi, or radio</td>
                         <td>Between lab and melt shop</td>
-                        <td>Carries the request and the result between the display and the database.</td>
-                        <td>Yes, unless a usable plant LAN already exists.</td>
+                        <td>Carries the request and the result between the display and the database. A plant LAN is only one possible path.</td>
+                        <td>Yes, unless a usable plant LAN, Wi-Fi, or control network already joins both places.</td>
                     </tr>
                     <tr>
                         <td>Shop-floor display</td>
@@ -357,52 +382,149 @@
         </section>
 
         <section class="card" id="network">
-            <h2>9. Cable, LAN, distance, and “what if there is no network?”</h2>
+            <h2>9. Paths with a LAN, and paths when there is no LAN</h2>
+            <p class="lead">The shop-floor screen must be able to reach the lab computer. A plant LAN is one way to do that. If the plant has no LAN, other paths still work. The display still reads the same database. Only the road between lab and floor changes.</p>
 
-            <h3>TCP/IP works across the foundry</h3>
-            <p>TCP/IP is the language of the message. A spectrometer result is a small message: a few names and a few numbers. Once that message is on a working cable or plant network, it can cross a foundry. Distance leaves the language unchanged. Distance only decides what kind of path to lay.</p>
+            <h3>LAN is one option</h3>
+            <p>A LAN is the plant’s own shared computer network: cables, sockets, and switches already in the buildings. If lab and melt shop are already on that network, the display can use it. Kerri then needs permission from plant IT, fixed addresses for the computers, and a check that the lab computer and the display are allowed to talk to each other.</p>
+            <p>TCP/IP is the language of the message. It works on a plant LAN, and it also works on a private cable that Kerri lays. Two computers joined by one dedicated cable already form a working path. The plant does not need a LAN for that.</p>
+            <p>The internet is not required. Every path below can stay inside the plant, except mobile data, which uses the phone network.</p>
 
-            <h3>If the plant already has a LAN</h3>
-            <p>A LAN is the plant’s internal computer network. If lab and melt shop are already connected, the lab computer and the shop-floor display can use that path. Kerri then needs permission from plant IT, fixed addresses for the computers, and a check that the lab computer and the display are allowed to talk to each other. The internet is not required. This system can run entirely inside the plant.</p>
+            <h3>If the plant has no LAN, these paths can still be used</h3>
+            <p>Walk the route from lab to melt shop. Then choose the path that the building, distance, and plant rules allow.</p>
 
-            <h3>If the plant has no LAN</h3>
-            <p>Kerri lays a dedicated path used only for this display system. The display still reads the database. Only the path is new.</p>
+            <h3>Option 1 — dedicated copper Ethernet cable</h3>
+            <p>Kerri lays one copper data cable from the lab computer to the shop-floor computer. This cable belongs only to this display system. It does not join the plant office network.</p>
+            <ul class="plain-list">
+                <li><strong>Use it when:</strong> the run is indoors and up to about 100 metres.</li>
+                <li><strong>Good points:</strong> simple, private, and easy to understand. The same TCP/IP language is used.</li>
+                <li><strong>Limits:</strong> one copper run is limited to 100 metres. The cable must be protected from heat, splash, and traffic.</li>
+            </ul>
+
+            <h3>Option 2 — dedicated copper cable with a switch</h3>
+            <p>If the indoor run is longer than 100 metres, a switch is placed in a protected box along the route. The switch joins two copper hops. More than one display can also be joined this way.</p>
+            <ul class="plain-list">
+                <li><strong>Use it when:</strong> the run is longer than 100 metres, still mostly indoors, and a cable can be pulled.</li>
+                <li><strong>Good points:</strong> still ordinary copper. Easy to add a second screen later.</li>
+                <li><strong>Limits:</strong> the switch needs power and a protected place.</li>
+            </ul>
+
+            <h3>Option 3 — optical fibre</h3>
+            <p>Fibre carries the message as light. It is the right cable when the route is long, goes outdoors, or runs beside furnaces, cranes, and heavy electrical equipment.</p>
+            <ul class="plain-list">
+                <li><strong>Use it when:</strong> copper would be too long, or furnace and crane noise would disturb a copper cable.</li>
+                <li><strong>Good points:</strong> long distance, and electrical noise does not disturb the light signal.</li>
+                <li><strong>Limits:</strong> higher cost. The ends must be terminated properly.</li>
+            </ul>
+
+            <h3>Option 4 — RS-485 serial cable</h3>
+            <p>RS-485 is an older instrument-style cable. It can carry a result farther than the short RS-232 cable used inside a lab. It suits a simple LED board that only needs a few numbers.</p>
+            <ul class="plain-list">
+                <li><strong>Use it when:</strong> the shop floor wants a simple LED board, or the plant already uses serial instrument cable.</li>
+                <li><strong>Good points:</strong> proven on older shop boards. Can run farther than RS-232.</li>
+                <li><strong>Limits:</strong> less flexible for a full chemistry screen, history, and extra displays than Ethernet or fibre.</li>
+            </ul>
+
+            <h3>Option 5 — plant Wi-Fi, if it already exists</h3>
+            <p>Some plants have Wi-Fi even when they have no cable LAN to the melt shop. If that Wi-Fi already reaches the lab and the display point, the screen can use it after plant IT permission.</p>
+            <ul class="plain-list">
+                <li><strong>Use it when:</strong> plant Wi-Fi already covers both places and stays reliable during production.</li>
+                <li><strong>Good points:</strong> no new long cable.</li>
+                <li><strong>Limits:</strong> melt-shop steel, cranes, and walls can drop Wi-Fi. A go-ahead screen needs a stable link, so the survey must test the signal at the display point.</li>
+            </ul>
+
+            <h3>Option 6 — private radio bridge</h3>
+            <p>Kerri can fit two industrial radio units, one at the lab and one at the melt shop. They make a private wireless path used only by this display system. This is different from public internet. The result stays between those two radios.</p>
+            <ul class="plain-list">
+                <li><strong>Use it when:</strong> a cable cannot be pulled, for example across a road, yard, or finished floor.</li>
+                <li><strong>Good points:</strong> no long cable trench. Can be kept private to this system.</li>
+                <li><strong>Limits:</strong> needs a path survey and, as far as possible, a clear line of sight. Steel structures can weaken the radio. Keep a fallback plan if the radio drops.</li>
+            </ul>
+
+            <h3>Option 7 — existing industrial control network</h3>
+            <p>Some foundries already have a PLC or SCADA network for furnaces and machines. If that network already reaches the lab and the melt shop, and the plant allows it, the display can use that existing industrial path.</p>
+            <ul class="plain-list">
+                <li><strong>Use it when:</strong> the control network already joins both places and plant automation will permit a read-only display connection.</li>
+                <li><strong>Good points:</strong> uses a path the plant already maintains.</li>
+                <li><strong>Limits:</strong> needs written permission from the people who own the furnace controls. The display must stay a reader. It must not write into furnace control.</li>
+            </ul>
+
+            <h3>Option 8 — mobile data, 4G or 5G</h3>
+            <p>A mobile modem can be fitted at the lab and at the shop floor. The result then travels through the phone network. This can work when the buildings are separate and neither cable nor local radio is practical.</p>
+            <ul class="plain-list">
+                <li><strong>Use it when:</strong> no local path can be built, and both places have reliable mobile signal.</li>
+                <li><strong>Good points:</strong> can join two buildings with no plant cable.</li>
+                <li><strong>Limits:</strong> needs SIMs, monthly service, and plant permission. Signal inside a melt shop can be weak. This path leaves the plant, so it is a last choice for a live go-ahead screen.</li>
+            </ul>
+
+            <h3>Option 9 — main path plus a backup path</h3>
+            <p>For a melt shop that must not lose the result, Kerri can give the display a main path and a backup path. A common pair is dedicated cable or fibre as the main path, and a radio bridge as the backup. If the cable is damaged, the screen can still read the lab computer.</p>
+
+            <h3>Paths that do not give a live go-ahead</h3>
+            <ul class="plain-list">
+                <li><strong>Phone call:</strong> the floor still waits for a person, and the heat number can be misheard.</li>
+                <li><strong>Printed slip or walking the result back:</strong> this is the delay the plant wants to remove.</li>
+                <li><strong>USB pen drive:</strong> someone must carry it. The screen is not live.</li>
+                <li><strong>Camera pointed at the lab screen:</strong> the floor sees the lab menus, not a clear furnace decision.</li>
+                <li><strong>Internet website as the only path:</strong> the result then depends on outside internet. A foundry go-ahead should keep a local path wherever the plant can provide one.</li>
+            </ul>
+
+            <h3>How to choose on the survey</h3>
             <table>
                 <thead>
                     <tr>
-                        <th>Path</th>
-                        <th>When to use it</th>
-                        <th>Practical limit</th>
+                        <th>What the survey finds</th>
+                        <th>Path to use</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr>
-                        <td>Copper Ethernet cable</td>
-                        <td>Short indoor run from lab to shop floor</td>
-                        <td>100 metres for one cable run</td>
+                        <td>Plant LAN already reaches lab and melt shop</td>
+                        <td>Use the plant LAN, with IT permission.</td>
                     </tr>
                     <tr>
-                        <td>Copper cable with a switch</td>
-                        <td>Longer indoor run</td>
-                        <td>Each hop up to 100 metres; the switch joins the hops</td>
+                        <td>No LAN, indoor run up to 100 metres, cable can be pulled</td>
+                        <td>Dedicated copper Ethernet cable.</td>
                     </tr>
                     <tr>
-                        <td>Optical fibre</td>
-                        <td>Long run, outdoor run, or a route beside furnaces and cranes</td>
-                        <td>Hundreds of metres to kilometres</td>
+                        <td>No LAN, indoor run longer than 100 metres</td>
+                        <td>Dedicated copper with a switch, or fibre.</td>
                     </tr>
                     <tr>
-                        <td>Industrial radio</td>
-                        <td>Only when a cable cannot be pulled</td>
-                        <td>Depends on steel structures, walls, and line of sight</td>
+                        <td>Long run, outdoor run, or route beside furnaces and cranes</td>
+                        <td>Optical fibre.</td>
+                    </tr>
+                    <tr>
+                        <td>Simple LED board, and the plant prefers instrument cable</td>
+                        <td>RS-485 serial cable.</td>
+                    </tr>
+                    <tr>
+                        <td>Plant Wi-Fi already covers both places and the signal is stable</td>
+                        <td>Plant Wi-Fi, with IT permission.</td>
+                    </tr>
+                    <tr>
+                        <td>Cable cannot be pulled, and radio line of sight is possible</td>
+                        <td>Private radio bridge.</td>
+                    </tr>
+                    <tr>
+                        <td>PLC or SCADA network already joins both places, and automation permits it</td>
+                        <td>Existing industrial control network, as a reader only.</td>
+                    </tr>
+                    <tr>
+                        <td>No local path is possible, and mobile signal is reliable</td>
+                        <td>4G or 5G, as a last path.</td>
+                    </tr>
+                    <tr>
+                        <td>The floor must keep seeing results even if one path fails</td>
+                        <td>Main cable or fibre, plus radio backup.</td>
                     </tr>
                 </tbody>
             </table>
-            <p>For a Brakes India foundry, lab to melt shop is almost always inside these limits. The survey job is to walk the route, measure it, and see whether a plant network already exists.</p>
+            <p>For a Brakes India foundry, lab to melt shop is almost always inside the reach of cable, fibre, or a local radio. The survey job is to walk the route, measure it, and record which of these paths the plant will allow.</p>
 
             <div class="plain">
                 <strong>How to say this on site:</strong>
-                We are not asking the plant to build an IT system. We need a path from the lab computer to the shop-floor screen. If their network already provides that path, we use it. If it does not, we lay a cable, the same way we lay a pneumatic tube.
+                A plant LAN is helpful, and it is not required. We need a path from the lab computer to the shop-floor screen. If their network already provides that path, we use it. If there is no LAN, we can lay a private cable, use fibre, use a serial line, use Wi-Fi or radio, or use another plant path that already exists. The display method stays the same: the screen reads the latest accepted result from the lab computer.
             </div>
         </section>
 
@@ -549,6 +671,7 @@
             </table>
 
             <h3>B. From lab database to shop-floor display</h3>
+            <p>These are the paths that can carry the result. A plant LAN is the first row only. Every other row can be used when there is no LAN.</p>
             <table>
                 <thead>
                     <tr>
@@ -565,7 +688,7 @@
                     </tr>
                     <tr>
                         <td>Dedicated Ethernet cable</td>
-                        <td>Works when there is no LAN. Simple and private to this system.</td>
+                        <td>Works when there is no LAN. Simple and private to this system. Uses the same TCP/IP language.</td>
                         <td>One copper run is limited to 100 metres. The cable must be protected on the shop floor.</td>
                     </tr>
                     <tr>
@@ -575,18 +698,38 @@
                     </tr>
                     <tr>
                         <td>Optical fibre</td>
-                        <td>Long runs. Not disturbed by furnace or crane electrical noise.</td>
+                        <td>Long runs. Not disturbed by furnace or crane electrical noise. Works with no plant LAN.</td>
                         <td>Higher cost. Needs proper termination.</td>
                     </tr>
                     <tr>
                         <td>RS-485 serial cable</td>
-                        <td>Proven on older LED boards. Can run farther than RS-232.</td>
+                        <td>Proven on older LED boards. Can run farther than RS-232. Works with no plant LAN.</td>
                         <td>Less flexible for a full screen and history. Harder to add displays later than Ethernet.</td>
                     </tr>
                     <tr>
-                        <td>Industrial wireless</td>
-                        <td>No long cable pull. Useful across a road or finished floor.</td>
+                        <td>Plant Wi-Fi</td>
+                        <td>No new long cable if Wi-Fi already covers lab and melt shop.</td>
+                        <td>Needs IT permission. Steel and cranes can drop the signal. Must be tested at the display point.</td>
+                    </tr>
+                    <tr>
+                        <td>Private radio bridge</td>
+                        <td>No long cable pull. Useful across a road or finished floor. Can stay private to this system.</td>
                         <td>Melt-shop steel and cranes can drop the link. Needs a path survey and a fallback.</td>
+                    </tr>
+                    <tr>
+                        <td>Existing PLC or SCADA network</td>
+                        <td>Uses an industrial path the plant may already have between buildings.</td>
+                        <td>Needs permission from automation. The display must only read, and must not write into furnace control.</td>
+                    </tr>
+                    <tr>
+                        <td>Mobile 4G or 5G</td>
+                        <td>Can join two buildings when no local path can be built.</td>
+                        <td>Needs SIMs, service, and plant permission. Melt-shop signal can be weak. Last choice for a live go-ahead.</td>
+                    </tr>
+                    <tr>
+                        <td>Cable or fibre, plus radio backup</td>
+                        <td>The floor can still read the result if the main path is damaged.</td>
+                        <td>Two paths to install and maintain.</td>
                     </tr>
                     <tr>
                         <td>Vendor screen mirror</td>
@@ -598,7 +741,7 @@
 
             <div class="recommend">
                 <h3>Recommended first choice</h3>
-                <p>Read the spectrometer result by TCP/IP or by file, and store it in a database on a lab computer. Let the shop-floor display read the latest accepted result from that database. Use the plant LAN if it already reaches both places. If it does not, lay a dedicated cable: copper for a short run, fibre for a long or noisy run. Use radio only when the survey shows that a cable cannot be pulled.</p>
+                <p>Read the spectrometer result by TCP/IP or by file, and store it in a database on a lab computer. Let the shop-floor display read the latest accepted result from that database. Use the plant LAN if it already reaches both places. If there is no LAN, use a dedicated copper cable for a short indoor run, fibre for a long or noisy run, and a private radio bridge when a cable cannot be pulled. Wi-Fi, a PLC network, or mobile data can be used when the survey shows that those paths are available and reliable.</p>
             </div>
         </section>
 
@@ -629,8 +772,8 @@
                         <td>The screen shows HOLD. The floor must not go ahead. The lab re-sparks.</td>
                     </tr>
                     <tr>
-                        <td>Shop-floor screen or cable fails</td>
-                        <td>The result stays in the database. When the screen returns, it reads the last accepted result again. The lab sees that the display is offline.</td>
+                        <td>Shop-floor screen or path fails</td>
+                        <td>The result stays in the database. The last good result stays on screen with a LINK LOST warning. When the cable, fibre, Wi-Fi, or radio returns, the screen reads the last accepted result again. If a backup path was fitted, the screen uses that path.</td>
                     </tr>
                     <tr>
                         <td>Short power dip</td>
@@ -654,7 +797,7 @@
                         <li>Lab capture program, confirmation screen, and database</li>
                         <li>Lab computer, if the plant does not already have a suitable one</li>
                         <li>Shop-floor display, mounting, and the small PC behind the screen</li>
-                        <li>Cable, fibre, or radio path from lab to shop floor</li>
+                        <li>The chosen path from lab to shop floor: plant LAN connection, dedicated cable, fibre, serial line, Wi-Fi, radio, or another agreed path</li>
                         <li>Hooter or beacon, if required</li>
                         <li>UPS for the computers and display</li>
                         <li>Installation, trial with live samples, and operator training</li>
@@ -666,7 +809,8 @@
                         <li>The spectrometer and its own computer</li>
                         <li>Sample preparation: cut, grind, spark</li>
                         <li>Official grade limits from metallurgy / quality</li>
-                        <li>Permission to use the plant LAN, if that path is chosen</li>
+                        <li>Permission to use the plant LAN, Wi-Fi, or control network, if that path is chosen</li>
+                        <li>Permission to pull a cable, fit a radio, or use mobile data, if there is no LAN</li>
                         <li>The decision on whether the chemist must accept every result before go-ahead</li>
                     </ul>
                 </div>
@@ -676,7 +820,7 @@
 
         <section class="card" id="questions">
             <h2>14. Questions that need answers from Brakes India</h2>
-            <p class="lead">These answers decide the cable, the computer, and the number of screens. The basic method stays the same: store the result, then let the display read it.</p>
+            <p class="lead">These answers decide the path, the computer, and the number of screens. The basic method stays the same: store the result, then let the display read it. A plant LAN is one possible path. The questions below also cover the paths that can be used when there is no LAN.</p>
             <ol class="questions">
                 <li>Which plant and shop is this first line for: Sholinghur, Naidupeta, or another unit?</li>
                 <li>What is written on the spectrometer nameplate, and what is the software name on its PC?</li>
@@ -684,7 +828,12 @@
                 <li>Can the spectrometer send the result by TCP/IP, file, or serial cable? Is that already switched on?</li>
                 <li>Is the spectrometer PC already connected to a plant network?</li>
                 <li>Is there already a plant network cable between the laboratory and the melt-shop sending station or furnace platform?</li>
-                <li>If there is no network, can a cable be pulled? What is the route length, and does it go outdoors or beside furnaces?</li>
+                <li>If there is no LAN, which paths will the plant allow: dedicated copper cable, fibre, RS-485 serial cable, plant Wi-Fi, private radio, existing PLC or SCADA network, or mobile 4G / 5G?</li>
+                <li>If a cable can be pulled, what is the route length, and does it go outdoors or beside furnaces?</li>
+                <li>Is there already plant Wi-Fi at the lab and at the proposed display point? Has the signal been checked during production?</li>
+                <li>Is there already a PLC or SCADA network between lab and melt shop, and would automation allow a read-only display connection?</li>
+                <li>If a cable cannot be pulled, is there a radio line of sight, or a place to mount radio units?</li>
+                <li>Does the plant want a backup path if the main cable, fibre, or radio fails?</li>
                 <li>How many furnaces, sending stations, and displays are required?</li>
                 <li>Where should each display hang, and from how far must the crew read it?</li>
                 <li>Which grades and elements must appear, and what are the official minimum and maximum limits?</li>
@@ -693,7 +842,7 @@
                 <li>Is a hooter or beacon required when a new result arrives?</li>
                 <li>Can an existing lab PC or plant server hold the database, or should Kerri supply the computer?</li>
                 <li>Will the shop floor use a large monitor with a small PC, or a simple LED board?</li>
-                <li>Who will look after the lab computer and the cable after commissioning: laboratory, maintenance, or plant IT?</li>
+                <li>Who will look after the lab computer and the chosen path after commissioning: laboratory, maintenance, or plant IT?</li>
             </ol>
         </section>
 
@@ -702,7 +851,7 @@
             <div class="plain">
                 <p>We already send the sample from the melt shop to the lab in the pneumatic tube. The spectrometer then knows the chemistry, but the people at the furnace are still waiting.</p>
                 <p>This system takes those spectrometer numbers, stores them against the heat number in a lab computer, and shows them on a large screen at the melt shop. The screen says GO AHEAD, CORRECT THE MELT, or HOLD.</p>
-                <p>The system can run entirely inside the plant, without the internet. We need a path from the lab computer to that screen. If the plant already has a computer network, we use it. If that path is missing, we lay a cable, the same way we lay a tube. Distance only decides whether that cable is ordinary copper or fibre.</p>
+                <p>The system can run entirely inside the plant. We need a path from the lab computer to that screen. A plant LAN is one path. If there is no LAN, we can still join the two places with a private cable, fibre, a serial line, Wi-Fi, or a radio link. Distance and the building decide which of those paths to use.</p>
                 <p>A special extra PC is optional. We do need a computer to store the results, and a screen that can read them. The spectrometer itself stays as it is.</p>
             </div>
         </section>
