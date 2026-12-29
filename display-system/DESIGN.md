@@ -211,6 +211,7 @@ The files in `display-system/` are a working demonstration of the operating cycl
 
 - `index.html` — overview and links
 - `transfer.html` — full plain-language explanation of how the result moves from lab to shop floor
+- `vizag-visit.html` — questions and observations for a Vizag Steel plant that already has this display system
 - `sending.html` — melt-shop sending station
 - `lab.html` — laboratory console
 - `shopfloor.html` — live shop-floor display

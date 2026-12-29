@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vizag Steel Plant Visit Checklist | Kerri Engineering Works</title>
+    <link rel="stylesheet" href="css/display.css">
+</head>
+<body>
+    <header class="topbar">
+        <div>
+            <h1>Kerri Engineering Works</h1>
+            <p>Vizag Steel plant visit — questions and observations</p>
+        </div>
+        <nav class="nav">
+            <a href="index.html">Overview</a>
+            <a href="transfer.html">Transfer design</a>
+            <a class="active" href="vizag-visit.html">Vizag visit</a>
+            <a href="sending.html">Sending station</a>
+            <a href="lab.html">Laboratory</a>
+            <a href="shopfloor.html">Shop-floor display</a>
+            <a href="history.html">History</a>
+        </nav>
+    </header>
+
+    <main class="wrap design-page">
+        <section class="card">
+            <p class="kicker">For Kerri Engineering · Vizag Steel plant visit</p>
+            <h2>What to ask and what to watch at a plant that already has this display system</h2>
+            <p class="lead">This note is for mechanical engineers. Vizag Steel already has a spectrometer-result display installed by another vendor. The visit is a chance to see a working system on a real shop floor. Walk the same path the sample takes, then walk the path the result takes back. Tick each item as you go. Write the answer in the box under it.</p>
+            <div class="toc">
+                <a href="#purpose">1. Purpose of the visit</a>
+                <a href="#before">2. Before you enter</a>
+                <a href="#walk">3. Walk the job in order</a>
+                <a href="#sending">4. Sending station</a>
+                <a href="#lab">5. Laboratory and spectrometer</a>
+                <a href="#computer">6. Lab computer and acceptance</a>
+                <a href="#path">7. Path from lab to shop floor</a>
+                <a href="#display">8. Shop-floor display</a>
+                <a href="#fail">9. Failures, backup, and maintenance</a>
+                <a href="#people">10. People and vendor support</a>
+                <a href="#photos">11. What to photograph</a>
+                <a href="#learn">12. What Kerri should learn</a>
+                <a href="#sheet">13. One-page tick sheet</a>
+                <a href="#explain">14. How to explain the visit afterwards</a>
+            </div>
+            <div class="visit-actions">
+                <button type="button" class="btn" id="printBtn">Print this checklist</button>
+                <button type="button" class="secondary" id="clearBtn">Clear ticks and notes</button>
+            </div>
+        </section>
+
+        <section class="card" id="purpose">
+            <h2>1. Purpose of the visit, in plant language</h2>
+            <p>Kerri already knows how to move a hot sample from the melt shop to the lab in a pneumatic tube. The new question is the return journey: after the spectrometer finishes, how does the melt shop see the chemistry and know whether to go ahead.</p>
+            <p>At Vizag Steel, another vendor has already built that return journey. Your job on this visit is to see, with your own eyes:</p>
+            <ul class="plain-list">
+                <li>where the sample identity is entered;</li>
+                <li>how the spectrometer result leaves the instrument;</li>
+                <li>where the result is stored;</li>
+                <li>what path carries it to the shop floor;</li>
+                <li>what the waiting crew actually sees;</li>
+                <li>what happens when something fails;</li>
+                <li>what the plant likes, and what still causes delay.</li>
+            </ul>
+            <div class="plain">
+                <strong>One sentence for the visit:</strong>
+                We are here to watch one sample go to the lab, and to watch the spectrometer answer come back to the shop floor.
+            </div>
+        </section>
+
+        <section class="card" id="before">
+            <h2>2. Before you enter the plant</h2>
+            <p>A steel plant visit is controlled. Ask permission before photographs, and follow the escort. Do not open panels, unplug cables, or touch the spectrometer PC.</p>
+            <h3>Ask the escort at the gate or office</h3>
+            <ol class="questions">
+                <li>Which shop are we seeing: steel melting shop, ladle furnace, continuous casting, or another lab line?</li>
+                <li>Who installed the display system, and in which year?</li>
+                <li>Who should we speak to: melt-shop in-charge, lab chemist, instrumentation, or IT?</li>
+                <li>May we photograph nameplates, screens, and cable routes? If photographs are restricted, may we write the names and model numbers?</li>
+                <li>May we watch one live sample from dispatch to go-ahead?</li>
+                <li>Are there safety rules for the melt-shop floor, lab, and cable route?</li>
+            </ol>
+            <h3>Carry with you</h3>
+            <ul class="plain-list">
+                <li>This checklist, printed or on a phone</li>
+                <li>Notebook and pen</li>
+                <li>Phone or camera, only if photographs are allowed</li>
+                <li>Measuring tape, if the escort allows a route measurement</li>
+                <li>Safety shoes, helmet, and any plant PPE they require</li>
+            </ul>
+        </section>
+
+        <section class="card" id="walk">
+            <h2>3. Walk the job in this order</h2>
+            <p class="lead">Follow one sample. If a live sample is not available, walk the same stations and ask the crew to describe the last heat.</p>
+            <div class="flow-steps visit-flow" aria-label="Visit order from sending station to shop-floor display">
+                <div class="flow-box">1. Sending station<br><span>Where the sample gets its heat number</span></div>
+                <div class="flow-box">2. Laboratory<br><span>Where the spectrometer produces chemistry</span></div>
+                <div class="flow-box">3. Lab computer<br><span>Where the result is stored and accepted</span></div>
+                <div class="flow-box">4. Path<br><span>Cable, LAN, fibre, radio, or other road</span></div>
+                <div class="flow-box">5. Shop-floor screen<br><span>Where the crew sees GO AHEAD or HOLD</span></div>
+                <div class="flow-box">6. Failure and care<br><span>What they do when the screen or path is down</span></div>
+            </div>
+            <p>At every station, do two things. First look. Then ask. Looking tells you what was actually installed. Asking tells you why it was done that way, and what still goes wrong.</p>
+        </section>
+
+        <section class="card" id="sending">
+            <h2>4. Sending station — questions and observations</h2>
+            <p>This is Kerri’s usual ground. Watch how the sample is named before it enters the tube. A correct chemistry against the wrong heat is dangerous.</p>
+
+            <h3>Watch with your eyes</h3>
+            <div class="checklist" data-group="sending-watch">
+                <label><input type="checkbox"> Is there a keypad, small screen, barcode reader, or paper slip at the sending station?</label>
+                <label><input type="checkbox"> Does the operator enter furnace, heat or ladle number, grade, and sample number before dispatch?</label>
+                <label><input type="checkbox"> Can the carrier be sent if those numbers are missing?</label>
+                <label><input type="checkbox"> Is the sample identity printed, handwritten, or only typed on a screen?</label>
+                <label><input type="checkbox"> Is there already a display at the sending station, or only at the furnace platform?</label>
+                <label><input type="checkbox"> How far does the waiting crew stand from that display?</label>
+                <label><input type="checkbox"> Is the sending-station equipment protected from heat, dust, splash, and impact?</label>
+            </div>
+
+            <h3>Ask the sending-station operator</h3>
+            <ol class="questions">
+                <li>Who enters the heat number: the sample boy, the melter, or the sending-station operator?</li>
+                <li>What happens if the wrong heat number is entered?</li>
+                <li>Does the lab see the same sample number that was entered here?</li>
+                <li>How long does a sample normally take to reach the lab?</li>
+                <li>While waiting, do you look at a screen, wait for a phone call, or wait for a printed slip?</li>
+                <li>If the display is blank, what do you do?</li>
+            </ol>
+            <label class="note-label" for="note-sending">Notes from the sending station</label>
+            <textarea id="note-sending" class="visit-note" rows="4" placeholder="Write what you saw and heard."></textarea>
+        </section>
+
+        <section class="card" id="lab">
+            <h2>5. Laboratory and spectrometer — questions and observations</h2>
+            <p>The spectrometer is the plant’s measuring instrument. Kerri does not need to change how it sparks the sample. Kerri needs to see how the result leaves that instrument.</p>
+
+            <h3>Watch with your eyes</h3>
+            <div class="checklist" data-group="lab-watch">
+                <label><input type="checkbox"> Photograph or write the spectrometer nameplate: make, model, and serial number.</label>
+                <label><input type="checkbox"> Write the software name on the spectrometer PC screen.</label>
+                <label><input type="checkbox"> Is the spectrometer a floor-standing spark machine with its own computer beside it?</label>
+                <label><input type="checkbox"> After a spark, does the result stay only on that PC screen?</label>
+                <label><input type="checkbox"> Is there a printer beside the spectrometer? Is a slip printed for every sample?</label>
+                <label><input type="checkbox"> Is there a second computer, separate from the spectrometer PC?</label>
+                <label><input type="checkbox"> Does the lab still telephone the melt shop after the result is ready?</label>
+                <label><input type="checkbox"> How does the lab know which heat the sample belongs to: screen, slip, barcode, or phone?</label>
+            </div>
+
+            <h3>Ask the chemist or lab in-charge</h3>
+            <ol class="questions">
+                <li>What is the spectrometer make and model?</li>
+                <li>After a spark, where does the result go today: screen only, printer, file, serial cable, or another computer?</li>
+                <li>Can the spectrometer send the result by TCP/IP, file, or serial cable? Is that already switched on?</li>
+                <li>If a file is written, what is the file type: CSV, XML, ASCII, or another type? Which folder does it go to?</li>
+                <li>Does the chemist accept every result before the floor is told to go ahead?</li>
+                <li>What happens if the spark is bad and the sample must be sparked again?</li>
+                <li>Does the plant already store results in a quality system or LIMS?</li>
+                <li>Which elements are shown to the melt shop, and who sets the grade limits?</li>
+            </ol>
+            <div class="plain">
+                <strong>Plain meaning of the lab doors:</strong>
+                TCP/IP means the spectrometer computer sends the result as a message. A file means the spectrometer writes a table that another computer can read. A serial cable is an older instrument cable. A printer slip is a last resort. Ask them to spark one dummy or live sample and show you where the result appears.
+            </div>
+            <label class="note-label" for="note-lab">Notes from the laboratory</label>
+            <textarea id="note-lab" class="visit-note" rows="4" placeholder="Write make, model, software, and where the result goes."></textarea>
+        </section>
+
+        <section class="card" id="computer">
+            <h2>6. Lab computer, database, and acceptance</h2>
+            <p>Somewhere the result must be kept, like a lab register. That place may be a PC in the lab, a plant server, or a box supplied by the vendor. Ask to see it. Do not ask them to open passwords.</p>
+
+            <h3>Watch with your eyes</h3>
+            <div class="checklist" data-group="computer-watch">
+                <label><input type="checkbox"> Is there a separate lab computer or server for this display system?</label>
+                <label><input type="checkbox"> Does that computer stay on during production?</label>
+                <label><input type="checkbox"> Is there a UPS, meaning a battery backup, on that computer?</label>
+                <label><input type="checkbox"> Can the chemist see a list of recent heats and results?</label>
+                <label><input type="checkbox"> Is a manual-entry screen available if the automatic link is down?</label>
+                <label><input type="checkbox"> Does a typed result get marked as manual?</label>
+            </div>
+
+            <h3>Ask the lab or instrumentation person</h3>
+            <ol class="questions">
+                <li>Where is the result stored after the spectrometer finishes?</li>
+                <li>Is that store on a lab PC, a plant server, or a vendor computer?</li>
+                <li>Who is allowed to accept or reject a result?</li>
+                <li>If the chemist rejects a spark, what does the shop-floor screen show?</li>
+                <li>How long are old results kept?</li>
+                <li>Who backs up that computer, and how often?</li>
+                <li>If this computer is switched off, does the shop-floor screen go blank?</li>
+            </ol>
+            <label class="note-label" for="note-computer">Notes from the lab computer</label>
+            <textarea id="note-computer" class="visit-note" rows="4" placeholder="Write where the result is stored and who accepts it."></textarea>
+        </section>
+
+        <section class="card" id="path">
+            <h2>7. Path from lab to shop floor</h2>
+            <p>This is the part that feels new. The path is only the road. A plant LAN is one possible road. Vizag Steel may be using a LAN, a private cable, fibre, Wi-Fi, radio, or a mix. Learn which road they chose, and why.</p>
+
+            <h3>Watch with your eyes</h3>
+            <div class="checklist" data-group="path-watch">
+                <label><input type="checkbox"> Is there a visible data cable from the lab toward the melt shop?</label>
+                <label><input type="checkbox"> Does the cable run in a tray, conduit, or along the pneumatic-tube route?</label>
+                <label><input type="checkbox"> Is the cable copper Ethernet, or optical fibre?</label>
+                <label><input type="checkbox"> Are there switch boxes or junction boxes along the route?</label>
+                <label><input type="checkbox"> Does the route go outdoors, across a road, or beside furnaces and cranes?</label>
+                <label><input type="checkbox"> Are there radio or Wi-Fi aerials near the lab or the display?</label>
+                <label><input type="checkbox"> Is the display computer plugged into a plant network socket?</label>
+                <label><input type="checkbox"> Roughly how many metres is the route from lab to display?</label>
+            </div>
+
+            <h3>Ask instrumentation or IT</h3>
+            <ol class="questions">
+                <li>Does the plant LAN already join the lab and the melt shop, and is this display using that LAN?</li>
+                <li>If there is no LAN, which path was installed: dedicated copper cable, fibre, RS-485 serial cable, plant Wi-Fi, private radio, PLC or SCADA network, or mobile data?</li>
+                <li>Why was that path chosen?</li>
+                <li>Is there a backup path if the main cable, fibre, or radio fails?</li>
+                <li>Who owns this path after commissioning: instrumentation, IT, or the vendor?</li>
+                <li>Has the path ever failed during a heat? What did the floor do then?</li>
+                <li>Is the internet required for this display, or does it run entirely inside the plant?</li>
+                <li>Were any plant permissions needed before the path was allowed?</li>
+            </ol>
+            <div class="plain">
+                <strong>How to recognise the path without being a network engineer:</strong>
+                A plant LAN usually means the computers are plugged into the plant’s existing network sockets. A dedicated cable is a private line laid only for this display. Fibre is a thinner cable, often with yellow or orange covering, used for long or noisy routes. Radio or Wi-Fi has an aerial and no long cable between lab and floor. If they say “the screen reads the server,” ask which cable or radio carries that reading.
+            </div>
+            <label class="note-label" for="note-path">Notes from the path</label>
+            <textarea id="note-path" class="visit-note" rows="4" placeholder="Write LAN or no LAN, cable type, route length, and backup."></textarea>
+        </section>
+
+        <section class="card" id="display">
+            <h2>8. Shop-floor display — questions and observations</h2>
+            <p>Stand where the melter stands. If you cannot read the screen from there, the crew cannot use it in a hurry.</p>
+
+            <h3>Watch with your eyes</h3>
+            <div class="checklist" data-group="display-watch">
+                <label><input type="checkbox"> Is the display a large monitor, an LED board, or both?</label>
+                <label><input type="checkbox"> Where is it hung: sending station, furnace platform, or both?</label>
+                <label><input type="checkbox"> Can the heat number and decision be read from 3 to 5 metres?</label>
+                <label><input type="checkbox"> Does the screen show sample number, heat, furnace, and grade?</label>
+                <label><input type="checkbox"> Does it show live status while the sample is in transit or in the lab?</label>
+                <label><input type="checkbox"> Does it show each element, the limits, and a colour for in or out of grade?</label>
+                <label><input type="checkbox"> Is there one clear decision: GO AHEAD, CORRECT THE MELT, HOLD, or similar words?</label>
+                <label><input type="checkbox"> Does the last result stay on screen after it arrives?</label>
+                <label><input type="checkbox"> Is there a hooter or beacon when a new result arrives?</label>
+                <label><input type="checkbox"> Is there a small PC behind the monitor?</label>
+                <label><input type="checkbox"> Is the enclosure suitable for heat, dust, and splash?</label>
+                <label><input type="checkbox"> If two furnaces wait separately, does each have its own screen?</label>
+            </div>
+
+            <h3>Ask the melter or shop in-charge</h3>
+            <ol class="questions">
+                <li>Do you trust this screen enough to go ahead without a phone call?</li>
+                <li>Which words on the screen do you actually use?</li>
+                <li>Is anything on the screen too small, too crowded, or hard to see in shop light?</li>
+                <li>How soon after the lab finishes does the result appear here?</li>
+                <li>Has a wrong heat ever appeared on this screen?</li>
+                <li>Do you still wait for a printed slip as well?</li>
+                <li>What do you do if the screen says HOLD?</li>
+                <li>Would you want a second screen at another waiting point?</li>
+            </ol>
+            <label class="note-label" for="note-display">Notes from the shop-floor display</label>
+            <textarea id="note-display" class="visit-note" rows="4" placeholder="Write screen type, location, readability, and what the crew trusts."></textarea>
+        </section>
+
+        <section class="card" id="fail">
+            <h2>9. Failures, backup, and maintenance</h2>
+            <p>A working plant will tell you more from its failures than from its brochure. Ask what happens on a bad day.</p>
+
+            <h3>Watch with your eyes</h3>
+            <div class="checklist" data-group="fail-watch">
+                <label><input type="checkbox"> Is there a UPS on the lab computer and on the shop-floor display?</label>
+                <label><input type="checkbox"> Does the screen show a clear warning if the link to the lab is lost?</label>
+                <label><input type="checkbox"> Is the last good result still visible during that warning?</label>
+                <label><input type="checkbox"> Are spare screens, PCs, or cables kept in the shop or lab?</label>
+                <label><input type="checkbox"> Is the equipment labelled with the vendor name and a contact number?</label>
+            </div>
+
+            <h3>Ask maintenance, lab, and shop</h3>
+            <ol class="questions">
+                <li>What happens if the spectrometer export fails?</li>
+                <li>What happens if the shop-floor screen or cable fails?</li>
+                <li>What happens during a short power dip?</li>
+                <li>Who repairs this system: plant maintenance, plant IT, or the vendor?</li>
+                <li>How quickly does help arrive when the screen is down?</li>
+                <li>Which part fails most often: spectrometer link, computer, cable, display, or power?</li>
+                <li>Is there an annual maintenance contract?</li>
+                <li>What would you change if this system were installed again?</li>
+            </ol>
+            <label class="note-label" for="note-fail">Notes on failures and maintenance</label>
+            <textarea id="note-fail" class="visit-note" rows="4" placeholder="Write the common failures and who repairs them."></textarea>
+        </section>
+
+        <section class="card" id="people">
+            <h2>10. People, training, and vendor support</h2>
+            <ol class="questions">
+                <li>Who uses the system every shift: sending station, lab, melter, or all three?</li>
+                <li>How were the operators trained, and how long did training take?</li>
+                <li>Did the vendor stay for live-sample trials before handover?</li>
+                <li>Who in the plant is the owner of this system today?</li>
+                <li>Does the vendor still support it, or has plant staff taken over?</li>
+                <li>What documents were handed over: drawings, cable route, grade limits, and operating steps?</li>
+                <li>If Kerri later offers a similar system, which plant department would decide: melt shop, lab, instrumentation, or IT?</li>
+            </ol>
+            <label class="note-label" for="note-people">Notes on people and support</label>
+            <textarea id="note-people" class="visit-note" rows="4" placeholder="Write names of departments, not private personal details unless needed for the visit record."></textarea>
+        </section>
+
+        <section class="card" id="photos">
+            <h2>11. What to photograph, if the plant allows it</h2>
+            <p>Take photographs only with permission. A clear nameplate is more useful than a wide shop view.</p>
+            <div class="checklist" data-group="photos">
+                <label><input type="checkbox"> Sending-station identity screen or keypad</label>
+                <label><input type="checkbox"> Spectrometer nameplate</label>
+                <label><input type="checkbox"> Spectrometer software title on the PC</label>
+                <label><input type="checkbox"> Printer or result slip, with heat numbers covered if the plant asks</label>
+                <label><input type="checkbox"> Lab computer or vendor box, including nameplate</label>
+                <label><input type="checkbox"> Cable, fibre, switch, or radio aerial on the route</label>
+                <label><input type="checkbox"> Shop-floor display from the crew’s standing position</label>
+                <label><input type="checkbox"> Close view of the decision banner and chemistry</label>
+                <label><input type="checkbox"> UPS, enclosure, and mounting</label>
+                <label><input type="checkbox"> Any failure or LINK LOST message, if one appears during the visit</label>
+            </div>
+        </section>
+
+        <section class="card" id="learn">
+            <h2>12. What Kerri should learn before leaving</h2>
+            <p>Sit for ten minutes after the walk and answer these in plain words. These answers will help the next customer discussion, including Brakes India.</p>
+            <ol class="questions">
+                <li>How does Vizag Steel give the sample a name before dispatch?</li>
+                <li>How does the spectrometer result leave the instrument?</li>
+                <li>Where is the accepted result stored?</li>
+                <li>Which path carries the result to the shop floor: LAN, dedicated cable, fibre, serial, Wi-Fi, radio, or another path?</li>
+                <li>What does the crew see, and do they trust it enough to go ahead?</li>
+                <li>What still causes delay or doubt?</li>
+                <li>What should Kerri copy, and what should Kerri do differently?</li>
+            </ol>
+            <label class="note-label" for="note-learn">Visit summary in Kerri’s own words</label>
+            <textarea id="note-learn" class="visit-note" rows="6" placeholder="Write the seven answers here before leaving the plant, while the visit is still fresh."></textarea>
+        </section>
+
+        <section class="card" id="sheet">
+            <h2>13. One-page tick sheet</h2>
+            <p class="lead">Use this if time is short. Tick only after you have seen it or received a clear answer.</p>
+            <div class="checklist" data-group="sheet">
+                <label><input type="checkbox"> Shop and vendor name recorded</label>
+                <label><input type="checkbox"> Live sample watched, or last heat described</label>
+                <label><input type="checkbox"> Sample identity method recorded</label>
+                <label><input type="checkbox"> Spectrometer make, model, and software recorded</label>
+                <label><input type="checkbox"> Result door recorded: TCP/IP, file, serial, printer, or manual</label>
+                <label><input type="checkbox"> Chemist acceptance rule recorded</label>
+                <label><input type="checkbox"> Storage place recorded: lab PC, server, or vendor box</label>
+                <label><input type="checkbox"> Path recorded: LAN or the no-LAN path they actually use</label>
+                <label><input type="checkbox"> Route length and indoor or outdoor run recorded</label>
+                <label><input type="checkbox"> Display type, location, and readability recorded</label>
+                <label><input type="checkbox"> Decision words on the screen recorded</label>
+                <label><input type="checkbox"> Failure method and backup path recorded</label>
+                <label><input type="checkbox"> Maintenance owner recorded</label>
+                <label><input type="checkbox"> Photographs taken, or photograph restriction noted</label>
+                <label><input type="checkbox"> Seven leaving questions answered</label>
+            </div>
+        </section>
+
+        <section class="card" id="explain">
+            <h2>14. How to explain this visit afterwards</h2>
+            <div class="plain">
+                <p>Vizag Steel already has the return path that we are studying. We walked one sample from the sending station to the lab, then followed the spectrometer result back to the shop floor.</p>
+                <p>We wrote down how the sample is named, how the result leaves the spectrometer, where it is stored, which road carries it to the floor, and what the crew sees. A plant LAN is only one possible road. We also asked what they do when the screen or the path fails.</p>
+                <p>This visit is a working example. It shows Kerri what a finished system looks like on a steel-plant floor, and what questions to ask the next customer before offering the same return path.</p>
+            </div>
+        </section>
+    </main>
+    <script>
+        (function () {
+            var storeKey = "kerri-vizag-visit";
+            function loadState() {
+                try { return JSON.parse(localStorage.getItem(storeKey) || "{}"); }
+                catch (err) { return {}; }
+            }
+            function saveState(state) {
+                localStorage.setItem(storeKey, JSON.stringify(state));
+            }
+            var state = loadState();
+            document.querySelectorAll(".checklist").forEach(function (list) {
+                var group = list.getAttribute("data-group");
+                Array.prototype.forEach.call(list.querySelectorAll("input[type=checkbox]"), function (box, index) {
+                    var key = group + "-" + index;
+                    box.checked = !!state[key];
+                    box.addEventListener("change", function () {
+                        state[key] = box.checked;
+                        saveState(state);
+                    });
+                });
+            });
+            document.querySelectorAll(".visit-note").forEach(function (note) {
+                note.value = state[note.id] || "";
+                note.addEventListener("input", function () {
+                    state[note.id] = note.value;
+                    saveState(state);
+                });
+            });
+            document.getElementById("printBtn").addEventListener("click", function () {
+                window.print();
+            });
+            document.getElementById("clearBtn").addEventListener("click", function () {
+                if (!confirm("Clear all ticks and notes from this checklist?")) return;
+                localStorage.removeItem(storeKey);
+                location.reload();
+            });
+        })();
+    </script>
+</body>
+</html>

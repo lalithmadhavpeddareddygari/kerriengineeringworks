@@ -240,6 +240,29 @@ body.shopfloor {
     gap: 12px;
     margin: 20px 0 8px;
 }
+.visit-flow { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.visit-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+.checklist { display: flex; flex-direction: column; gap: 10px; margin: 12px 0 8px; }
+.checklist label {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.5;
+    margin: 0;
+}
+.checklist input { width: auto; margin-top: 4px; }
+.note-label { margin-top: 16px; }
+.visit-note {
+    width: 100%;
+    margin-top: 6px;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    font: inherit;
+    resize: vertical;
+}
 .kicker {
     color: var(--primary);
     font-size: 12px;
@@ -294,8 +317,14 @@ body.shopfloor {
 }
 .recommend h3 { margin-top: 0; }
 
+@media print {
+    .topbar, .visit-actions, .toc { display: none; }
+    body { background: white; }
+    .card { break-inside: avoid; border: 0; padding: 0 0 16px; }
+}
+
 @media (max-width: 900px) {
-    .grid-2, .home-cards, .identity, .chem-grid, .elements, .row, .flow, .flow-steps { grid-template-columns: 1fr; }
+    .grid-2, .home-cards, .identity, .chem-grid, .elements, .row, .flow, .flow-steps, .visit-flow { grid-template-columns: 1fr; }
     .status-banner .value { font-size: 32px; }
     .flow-arrow { max-width: none; }
     .design-page table,
