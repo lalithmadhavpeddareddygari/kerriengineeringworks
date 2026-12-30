@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vizag Steel IT meeting — display system questions | Kerri Engineering Works</title>
+    <link rel="stylesheet" href="css/display.css">
+</head>
+<body>
+    <header class="topbar">
+        <div>
+            <h1>Kerri Engineering Works</h1>
+            <p>Vizag Steel IT meeting — display system questions</p>
+        </div>
+        <nav class="nav">
+            <a href="index.html">Overview</a>
+            <a href="transfer.html">Transfer design</a>
+            <a href="vizag-visit.html">Vizag visit</a>
+            <a class="active" href="vizag-it-dossier.html">IT dossier</a>
+            <a href="sending.html">Sending station</a>
+            <a href="lab.html">Laboratory</a>
+            <a href="shopfloor.html">Shop-floor display</a>
+            <a href="history.html">History</a>
+        </nav>
+    </header>
+
+    <main class="wrap design-page">
+        <section class="card">
+            <p class="kicker">For Kerri Engineering · Vizag Steel IT meeting</p>
+            <h2>Questions to understand the display system they already use</h2>
+            <p class="lead">Use this page in the meeting with the Vizag Steel IT person. Ask only about how the spectrometer result is stored and shown. Write each answer in the box under that group. The QE head already said the spectrometer PC software fetches the result, a Transmit button sends it to an IT server, and plant systems can then view it.</p>
+            <div class="toc">
+                <a href="#heard">1. What QE already said</a>
+                <a href="#path">2. Current path of the result</a>
+                <a href="#protocol">3. Spectrometer to PC</a>
+                <a href="#transmit">4. Transmit and IT server</a>
+                <a href="#view">5. How a display reads the result</a>
+                <a href="#lan">6. Plant LAN and access</a>
+                <a href="#fail">7. Failure and support</a>
+                <a href="#keep">8. Things to keep in mind</a>
+            </div>
+            <div class="visit-actions">
+                <button type="button" class="btn" id="printBtn">Print this dossier</button>
+                <button type="button" class="secondary" id="clearBtn">Clear notes</button>
+            </div>
+        </section>
+
+        <section class="card" id="heard">
+            <h2>1. What the QE head already said</h2>
+            <p>Treat these points as the starting picture. Ask IT to confirm or correct each one.</p>
+            <ol class="steps">
+                <li>The spectrometer has a connected PC. Vendor software on that PC fetches the result.</li>
+                <li>The software has a Transmit button. That button sends the data to an IT server.</li>
+                <li>From the IT server, any plant system can view the information.</li>
+                <li>A junction box of LAN cables was seen near the QE office.</li>
+                <li>The communication protocol between the spectrometer and the PC must be confirmed. The spoken name sounded like RGV45. That may mean RJ45, the LAN plug, or RS-485, a serial instrument link.</li>
+            </ol>
+        </section>
+
+        <section class="card" id="path">
+            <h2>2. Current path of the result</h2>
+            <p>These questions give the full picture of the system they use today.</p>
+            <ol class="questions">
+                <li>Please describe the full path of one result, from the spark to the screen that a plant user opens.</li>
+                <li>Which machines sit on that path: spectrometer, spectrometer PC, IT server, and the viewing PC or display?</li>
+                <li>Which vendor software runs on the spectrometer PC, and what is its name and version?</li>
+                <li>Does the software fetch the result automatically after the spark?</li>
+                <li>Is Transmit the only way the result leaves the spectrometer PC?</li>
+                <li>After Transmit, where does the result live: IT server, database, file folder, or another store?</li>
+                <li>Which plant systems already view this result: lab PC, office PC, shop-floor screen, or another system?</li>
+                <li>Is there already a shop-floor display for this chemistry, or do people open it on a normal computer?</li>
+            </ol>
+            <label class="note-label" for="note-path">IT answers on the current path</label>
+            <textarea id="note-path" class="visit-note" rows="5" placeholder="Write the machines, software, store, and who already views the result."></textarea>
+        </section>
+
+        <section class="card" id="protocol">
+            <h2>3. Spectrometer to PC</h2>
+            <p>The QE head asked Kerri to be careful about this link. The plug is the connector. The protocol is the language the two machines use.</p>
+            <ol class="questions">
+                <li>What cable joins the spectrometer to its PC: RJ45 Ethernet, RS-232, RS-485, USB, or a vendor cable?</li>
+                <li>What protocol is used on that cable? Please write the exact name.</li>
+                <li>Did QE mean RJ45, RS-485, or another protocol when the name sounded like RGV45?</li>
+                <li>Does the vendor software own this link, so that only that software can fetch the result?</li>
+                <li>Can any other program read the spectrometer directly, or must every system read through the vendor software?</li>
+                <li>If this spectrometer-to-PC link fails, does the result stay only on the spectrometer screen?</li>
+            </ol>
+            <label class="note-label" for="note-protocol">IT answers on spectrometer-to-PC protocol</label>
+            <textarea id="note-protocol" class="visit-note" rows="5" placeholder="Write the cable, plug, exact protocol name, and whether only vendor software can fetch the result."></textarea>
+        </section>
+
+        <section class="card" id="transmit">
+            <h2>4. Transmit and IT server</h2>
+            <ol class="questions">
+                <li>Is Transmit a manual button, or can the result go to the IT server automatically?</li>
+                <li>Who is allowed to press Transmit: chemist, lab supervisor, or another person?</li>
+                <li>What protocol does Transmit use to send the result to the IT server: TCP/IP, file copy, database write, or another method?</li>
+                <li>What is the IT server: a lab server, a plant quality server, or another machine? Where does it sit?</li>
+                <li>Does the server store sample number, heat number, furnace, grade, and the element values together?</li>
+                <li>How soon after Transmit does the result become available to other plant systems?</li>
+                <li>If Transmit is left unpressed, can any plant screen still see the result?</li>
+                <li>Does IT keep a history of earlier results on that server?</li>
+            </ol>
+            <label class="note-label" for="note-transmit">IT answers on Transmit and the IT server</label>
+            <textarea id="note-transmit" class="visit-note" rows="5" placeholder="Write whether Transmit is manual, the send method, server name, and how soon the result is available."></textarea>
+        </section>
+
+        <section class="card" id="view">
+            <h2>5. How a display reads the result</h2>
+            <ol class="questions">
+                <li>How does a plant system view the result today: web page, database query, shared folder, vendor screen, or another method?</li>
+                <li>Can a new shop-floor display read the IT server, or must it read the spectrometer PC?</li>
+                <li>Can IT give a read-only login or read-only connection for a display?</li>
+                <li>What fields can a display read: sample identity, heat, furnace, grade, elements, limits, and accept or reject?</li>
+                <li>How does the system know which furnace or sending station should see which result?</li>
+                <li>How soon after the lab accepts the result does a viewer see it?</li>
+                <li>If two furnaces wait at the same time, how is the correct result sent to the correct screen?</li>
+                <li>Does the current viewer refresh by itself, or must someone reload the screen?</li>
+            </ol>
+            <label class="note-label" for="note-view">IT answers on how a display reads the result</label>
+            <textarea id="note-view" class="visit-note" rows="5" placeholder="Write the viewing method, read-only access, fields available, and furnace routing."></textarea>
+        </section>
+
+        <section class="card" id="lan">
+            <h2>6. Plant LAN and access</h2>
+            <ol class="questions">
+                <li>Are the spectrometer PC, IT server, and viewing screens on the same plant LAN?</li>
+                <li>Is the LAN junction box near the QE office part of that same network?</li>
+                <li>Do those LAN cables use RJ45 plugs?</li>
+                <li>Does the shop floor already have a plant LAN socket near the place where a display would sit?</li>
+                <li>Would a new display need a fixed IP address, a plant login, or both?</li>
+                <li>Are there firewall rules between the lab, the IT server, and the melt shop?</li>
+                <li>Must this display stay inside the plant network, with no internet?</li>
+                <li>Who must approve a new read-only connection: IT, QE, instrumentation, or the vendor?</li>
+            </ol>
+            <label class="note-label" for="note-lan">IT answers on plant LAN and access</label>
+            <textarea id="note-lan" class="visit-note" rows="5" placeholder="Write LAN reach, RJ45, shop-floor socket, login, firewall, and who must approve access."></textarea>
+        </section>
+
+        <section class="card" id="fail">
+            <h2>7. Failure and support</h2>
+            <ol class="questions">
+                <li>What happens if the spectrometer-to-PC protocol fails?</li>
+                <li>What happens if Transmit is left unpressed?</li>
+                <li>What happens if the IT server is down?</li>
+                <li>What happens if the plant LAN between lab, server, and shop floor is down?</li>
+                <li>Does a viewing screen keep the last result, or go blank, when the link fails?</li>
+                <li>Which link fails most often: spectrometer to PC, Transmit, IT server, LAN, or the viewing PC?</li>
+                <li>Who supports each part: lab, QE, IT, instrumentation, or the spectrometer vendor?</li>
+                <li>If Kerri later adds a display, which connection would IT allow: read the IT server, or a separate copy of the result?</li>
+            </ol>
+            <label class="note-label" for="note-fail">IT answers on failure and support</label>
+            <textarea id="note-fail" class="visit-note" rows="5" placeholder="Write what fails, what the screen does, who supports each part, and what IT would allow."></textarea>
+        </section>
+
+        <section class="card" id="keep">
+            <h2>8. Things to keep in mind</h2>
+            <ol class="steps">
+                <li>Ask IT to write the protocol name. RGV45 is an unclear spoken name. RJ45 is a plug. RS-485 is a serial link. The protocol is the language.</li>
+                <li>Confirm the spectrometer-to-PC link first. If that language is wrong, Transmit and the LAN cannot help.</li>
+                <li>Ask whether Transmit is manual. If it is, the shop floor sees the result only after someone presses the button.</li>
+                <li>Prefer reading the IT server if IT already stores the accepted result there. That keeps Kerri away from the spectrometer itself.</li>
+                <li>Ask for read-only access. The display should read the result. It should leave the lab system unchanged.</li>
+                <li>Confirm sample identity. The screen must show the correct heat, furnace, and sample number with the chemistry.</li>
+                <li>Ask whether a shop-floor screen already exists. Kerri needs to know if Vizag Steel already displays this result on the floor.</li>
+                <li>Ask who owns each link. The spectrometer vendor, QE, and IT may each own a different part of the path.</li>
+            </ol>
+            <label class="note-label" for="note-keep">Notes after the IT meeting</label>
+            <textarea id="note-keep" class="visit-note" rows="5" placeholder="Write the confirmed path, the exact protocol name, and what IT will allow for a display."></textarea>
+        </section>
+    </main>
+    <script>
+        (function () {
+            var storeKey = "kerri-vizag-it-dossier";
+            function loadState() {
+                try { return JSON.parse(localStorage.getItem(storeKey) || "{}"); }
+                catch (err) { return {}; }
+            }
+            function saveState(state) {
+                localStorage.setItem(storeKey, JSON.stringify(state));
+            }
+            var state = loadState();
+            document.querySelectorAll(".visit-note").forEach(function (note) {
+                note.value = state[note.id] || "";
+                note.addEventListener("input", function () {
+                    state[note.id] = note.value;
+                    saveState(state);
+                });
+            });
+            document.getElementById("printBtn").addEventListener("click", function () {
+                window.print();
+            });
+            document.getElementById("clearBtn").addEventListener("click", function () {
+                if (!confirm("Clear all notes from this dossier?")) return;
+                localStorage.removeItem(storeKey);
+                location.reload();
+            });
+        })();
+    </script>
+</body>
+</html>
