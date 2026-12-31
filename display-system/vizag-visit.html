@@ -16,6 +16,7 @@
             <a href="index.html">Overview</a>
             <a href="transfer.html">Transfer design</a>
             <a class="active" href="vizag-visit.html">Vizag visit</a>
+            <a href="vizag-it-dossier.html">IT dossier</a>
             <a href="sending.html">Sending station</a>
             <a href="lab.html">Laboratory</a>
             <a href="shopfloor.html">Shop-floor display</a>
@@ -27,16 +28,18 @@
         <section class="card">
             <p class="kicker">For Kerri Engineering · Vizag Steel display system</p>
             <h2>Questions on data transfer and display connections</h2>
-            <p class="lead">This page is only about the display system Kerri wants to start. Vizag Steel already has one installed by another vendor. Ask how the spectrometer result travels, and how the shop-floor screen is connected. Tick each item after you see it or get a clear answer. Write the answer in the box under it.</p>
+            <p class="lead">This page is only about the display system Kerri wants to start. Vizag Steel already has one installed by another vendor. The QE head has already described the path: spectrometer PC software, a Transmit button, an IT server, and plant viewing. Ask how that result travels, and how the shop-floor screen is connected. Tick each item after you see it or get a clear answer. Write the answer in the box under it.</p>
             <div class="toc">
-                <a href="#scope">1. What to find out</a>
-                <a href="#spectro">2. Result leaving the spectrometer</a>
-                <a href="#store">3. Lab computer and storage</a>
-                <a href="#path">4. Path from lab to shop floor</a>
-                <a href="#display">5. Display connections</a>
-                <a href="#fail">6. If the connection fails</a>
-                <a href="#own">7. Questions for Kerri’s own system</a>
-                <a href="#sheet">8. Tick sheet</a>
+                <a href="#heard">1. What Vizag Steel already said</a>
+                <a href="#scope">2. What to find out</a>
+                <a href="#protocol">3. Protocol between spectrometer and PC</a>
+                <a href="#spectro">4. Result leaving the spectrometer</a>
+                <a href="#store">5. IT server and storage</a>
+                <a href="#path">6. Path from lab to shop floor</a>
+                <a href="#display">7. Display connections</a>
+                <a href="#fail">8. If the connection fails</a>
+                <a href="#own">9. Questions for Kerri’s own system</a>
+                <a href="#sheet">10. Tick sheet</a>
             </div>
             <div class="visit-actions">
                 <button type="button" class="btn" id="printBtn">Print this checklist</button>
@@ -44,26 +47,113 @@
             </div>
         </section>
 
+        <section class="card" id="heard">
+            <h2>1. What the Vizag Steel QE head already described</h2>
+            <p>This is the path as described in the conversation, written in plant language. Confirm each step on the next visit. Treat a spoken name as provisional until the screen, cable, or software shows it.</p>
+            <div class="flow-steps visit-flow" aria-label="Vizag Steel path from spectrometer to plant viewing">
+                <div class="flow-box">1. Spectrometer<br><span>Sparks the sample and produces chemistry</span></div>
+                <div class="flow-box">2. Connected PC<br><span>Vendor software fetches the result</span></div>
+                <div class="flow-box">3. Transmit button<br><span>Sends the result onward</span></div>
+                <div class="flow-box">4. IT server<br><span>Plant store of the result</span></div>
+                <div class="flow-box">5. Plant LAN<br><span>Junction box of LAN cables was seen near the QE office</span></div>
+                <div class="flow-box">6. Any plant system<br><span>Can view the stored result</span></div>
+            </div>
+            <ol class="steps">
+                <li><strong>The spectrometer has a PC connected to it.</strong> That PC has software from the spectrometer maker. The software fetches the result from the spectrometer.</li>
+                <li><strong>The software has a Transmit button.</strong> After the result is fetched, someone presses Transmit. That sends the data to an IT server.</li>
+                <li><strong>The IT server holds the result.</strong> From that server, any system in the plant can view the information.</li>
+                <li><strong>A junction box of LAN cables was seen near the QE office.</strong> That is a sign that this area is already on the plant computer network.</li>
+                <li><strong>The protocol between spectrometer and PC matters.</strong> The QE head mentioned RGV45 or another protocol, and said Kerri must be careful about the communication protocol between the spectrometer and the PC.</li>
+            </ol>
+            <div class="plain">
+                <strong>What RGV45 most likely means:</strong>
+                RGV45 is an unclear spoken name. The closest common names are <strong>RJ45</strong> and <strong>RS-485</strong>. RJ45 is the plug on the end of a LAN cable. RS-485 is an older instrument cable and language. Ask them to write the name, or show the plug and the software setting. The plug is the connector. The protocol is the language the two machines use.
+            </div>
+            <h3>Confirm these points</h3>
+            <ol class="questions">
+                <li>What is written on the spectrometer nameplate, and what is the software name on the connected PC?</li>
+                <li>Does the software fetch the result automatically after the spark, or only when someone asks?</li>
+                <li>Is Transmit a manual button, or can the result be sent to the IT server automatically?</li>
+                <li>What is the IT server: a lab server, a plant quality server, or another machine? Where does it sit?</li>
+                <li>After Transmit, how does a shop-floor screen or office PC view the result: plant LAN, a web page, or a vendor screen?</li>
+                <li>Is the LAN junction box near the QE office part of the same network that carries the spectrometer result?</li>
+                <li>Did he say RJ45, RS-485, or another protocol? Ask him to write it.</li>
+                <li>What cable and protocol join the spectrometer to the PC: RJ45 Ethernet, RS-232, RS-485, USB, or a vendor cable?</li>
+            </ol>
+            <label class="note-label" for="note-heard">Notes from the QE conversation and confirmation</label>
+            <textarea id="note-heard" class="visit-note" rows="5" placeholder="Write the software name, Transmit method, IT server, LAN, and the exact protocol name."></textarea>
+        </section>
+
         <section class="card" id="scope">
-            <h2>1. What to find out</h2>
-            <p>There are two data journeys. First the result leaves the spectrometer and is stored. Then the shop-floor screen reads that stored result. The connection between those machines is the part Kerri needs to copy or improve.</p>
+            <h2>2. What to find out</h2>
+            <p>There are two data journeys. First the result leaves the spectrometer and is stored. Then a plant screen reads that stored result. At Vizag Steel, the store appears to be the IT server, and the road appears to be the plant LAN.</p>
             <div class="flow-steps visit-flow" aria-label="Data transfer from spectrometer to shop-floor display">
-                <div class="flow-box">1. Spectrometer<br><span>Result leaves the instrument PC</span></div>
-                <div class="flow-box">2. Lab computer<br><span>Result is stored</span></div>
-                <div class="flow-box">3. Path<br><span>LAN, cable, fibre, radio, or other link</span></div>
-                <div class="flow-box">4. Display connection<br><span>Screen or PC behind the screen</span></div>
-                <div class="flow-box">5. Shop-floor screen<br><span>Crew sees the chemistry</span></div>
-                <div class="flow-box">6. Backup<br><span>What happens if the link fails</span></div>
+                <div class="flow-box">1. Spectrometer<br><span>Result leaves the instrument</span></div>
+                <div class="flow-box">2. Connected PC<br><span>Vendor software fetches the result</span></div>
+                <div class="flow-box">3. IT server<br><span>Transmit sends the result here</span></div>
+                <div class="flow-box">4. Plant LAN<br><span>Junction box and LAN cables</span></div>
+                <div class="flow-box">5. Display connection<br><span>Screen or PC that views the server</span></div>
+                <div class="flow-box">6. Backup<br><span>What happens if Transmit or the link fails</span></div>
             </div>
             <div class="plain">
                 <strong>Plain meaning:</strong>
-                A plant LAN is one possible connection. A private cable, fibre, serial line, Wi-Fi, or radio can also join the lab computer to the display. TCP/IP is the language of the message. The cable, fibre, or radio is the road.
+                The spectrometer talks to its PC in one language. That PC then talks to the IT server in another language, usually over a LAN cable with an RJ45 plug. A shop-floor display can then read the IT server. Kerri must confirm both languages. A wrong protocol between spectrometer and PC means the result never arrives, even if the LAN is healthy.
+            </div>
+        </section>
+
+        <section class="card" id="protocol">
+            <h2>3. Protocol between spectrometer and PC</h2>
+            <p>A protocol is the language two machines use. A cable or plug is only the road. The QE head was right to warn about this. If Kerri’s system expects one language and the spectrometer speaks another, the numbers will not come across.</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name you may hear</th>
+                        <th>Plain meaning</th>
+                        <th>What to check</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>RJ45, sometimes said as RG45 or RGV45</td>
+                        <td>The common plug on a LAN / Ethernet cable. It is the connector. The protocol is the language that travels after the plug is joined.</td>
+                        <td>Look at the plug between spectrometer and PC, and at the plug from the PC to the LAN junction box. Ask which cable carries the result.</td>
+                    </tr>
+                    <tr>
+                        <td>RS-232</td>
+                        <td>An older serial language and cable, usually short, inside the lab.</td>
+                        <td>Look for a small serial plug, often with screws, between spectrometer and PC.</td>
+                    </tr>
+                    <tr>
+                        <td>RS-485</td>
+                        <td>A serial language that can run farther than RS-232. Sometimes mixed up with similar-sounding names.</td>
+                        <td>Ask whether the spectrometer-to-PC link is serial, and write RS-232 or RS-485.</td>
+                    </tr>
+                    <tr>
+                        <td>TCP/IP</td>
+                        <td>The common language used on a LAN after the machines are plugged in.</td>
+                        <td>Ask whether Transmit sends the result by TCP/IP to the IT server.</td>
+                    </tr>
+                    <tr>
+                        <td>Vendor protocol</td>
+                        <td>A private language used only by that spectrometer maker’s software.</td>
+                        <td>Write the software name. Kerri’s system must read what that software already fetches, or use an export the maker supports.</td>
+                    </tr>
+                    <tr>
+                        <td>USB</td>
+                        <td>A short computer cable, common between nearby machines.</td>
+                        <td>Look for a USB cable between spectrometer and PC.</td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="plain">
+                <strong>How to say this on site:</strong>
+                Please show us the cable between the spectrometer and the PC, and write the protocol name. RJ45 is the LAN plug. RS-485 is a serial instrument link. We need the exact name, because our display system must speak the same language as the spectrometer PC.
             </div>
         </section>
 
         <section class="card" id="spectro">
-            <h2>2. How the result leaves the spectrometer</h2>
-            <p>The spectrometer already has its own computer. Kerri needs to know which door that computer uses to hand the result out.</p>
+            <h2>4. How the result leaves the spectrometer</h2>
+            <p>At Vizag Steel, the QE head said a connected PC runs the spectrometer software and fetches the result. Confirm that, and confirm the cable and protocol between the two machines.</p>
 
             <h3>Watch</h3>
             <div class="checklist" data-group="spectro-watch">
@@ -72,7 +162,9 @@
                 <label><input type="checkbox"> A printer is connected, and a slip is printed</label>
                 <label><input type="checkbox"> A serial cable leaves the spectrometer PC</label>
                 <label><input type="checkbox"> A network cable leaves the spectrometer PC</label>
-                <label><input type="checkbox"> A second computer sits beside the spectrometer and receives the result</label>
+                <label><input type="checkbox"> A connected PC runs the spectrometer maker’s software and fetches the result</label>
+                <label><input type="checkbox"> The cable between spectrometer and PC is RJ45 Ethernet, serial, USB, or a vendor cable</label>
+                <label><input type="checkbox"> The software has a Transmit button</label>
             </div>
 
             <h3>Ask</h3>
@@ -83,6 +175,9 @@
                 <li>Does it write a result file? If yes, is the file CSV, XML, ASCII, or another type, and which folder is used?</li>
                 <li>Is a serial cable used? If yes, is it RS-232 or RS-485?</li>
                 <li>Is the spectrometer PC connected to the plant network, or only to the display-system computer?</li>
+                <li>What protocol is used between the spectrometer and the PC?</li>
+                <li>Is the plug RJ45, RS-232, RS-485, USB, or another type?</li>
+                <li>Does Transmit send the result to the IT server, and is that step manual or automatic?</li>
                 <li>If the automatic export fails, is the result typed by hand into the display system?</li>
             </ol>
             <label class="note-label" for="note-spectro">Notes on the spectrometer connection</label>
@@ -90,13 +185,13 @@
         </section>
 
         <section class="card" id="store">
-            <h2>3. Lab computer and storage connection</h2>
-            <p>The result must be kept on a computer, like a lab register. The shop-floor screen then reads that computer.</p>
+            <h2>5. IT server and storage connection</h2>
+            <p>The QE head said Transmit sends the data to an IT server, and any plant system can then view it. Confirm where that server sits and how a screen reads it.</p>
 
             <h3>Watch</h3>
             <div class="checklist" data-group="store-watch">
-                <label><input type="checkbox"> A separate lab PC, server, or vendor box holds the results</label>
-                <label><input type="checkbox"> That computer is connected to the spectrometer PC by cable, network, or file share</label>
+                <label><input type="checkbox"> An IT server, lab PC, or vendor box holds the results after Transmit</label>
+                <label><input type="checkbox"> The spectrometer PC is connected to that server by the plant LAN</label>
                 <label><input type="checkbox"> That computer stays on during production</label>
                 <label><input type="checkbox"> A UPS is connected to that computer</label>
                 <label><input type="checkbox"> The shop-floor display reads from this same computer</label>
@@ -104,9 +199,10 @@
 
             <h3>Ask</h3>
             <ol class="questions">
-                <li>Where is the result stored after the spectrometer finishes: lab PC, plant server, or vendor computer?</li>
-                <li>How is that computer connected to the spectrometer: TCP/IP, file folder, serial cable, or typed entry?</li>
-                <li>Does the shop-floor screen read this computer directly?</li>
+                <li>Where is the result stored after Transmit: IT server, lab PC, or vendor computer?</li>
+                <li>How does the spectrometer PC send to that server: plant LAN, TCP/IP, file, or another method?</li>
+                <li>Can any plant system view the result, and does that include a shop-floor display?</li>
+                <li>Does a shop-floor screen read the IT server, or does it read the spectrometer PC?</li>
                 <li>If this computer is switched off, does the shop-floor screen go blank or keep the last result?</li>
                 <li>Is the internet required for this storage, or does it stay inside the plant?</li>
             </ol>
@@ -115,8 +211,8 @@
         </section>
 
         <section class="card" id="path">
-            <h2>4. Path and connections from lab to shop floor</h2>
-            <p>This is the main connection Kerri needs to understand. Find which road carries the result from the lab computer to the display.</p>
+            <h2>6. Path and connections from lab to shop floor</h2>
+            <p>A LAN junction box was seen near the QE office. Confirm whether the spectrometer result uses that plant LAN from the lab PC to the IT server, and from the server to any viewing screen.</p>
 
             <h3>Watch</h3>
             <div class="checklist" data-group="path-watch">
@@ -125,7 +221,8 @@
                 <label><input type="checkbox"> A private data cable runs from lab toward the melt shop</label>
                 <label><input type="checkbox"> The cable is copper Ethernet</label>
                 <label><input type="checkbox"> The cable is optical fibre</label>
-                <label><input type="checkbox"> A switch or junction box sits on the route</label>
+                <label><input type="checkbox"> A LAN junction box or switch sits near the QE office or lab</label>
+                <label><input type="checkbox"> LAN cables in that box use RJ45 plugs</label>
                 <label><input type="checkbox"> A serial cable, RS-485, is used to the display</label>
                 <label><input type="checkbox"> Radio or Wi-Fi aerials are fitted at the lab or the display</label>
                 <label><input type="checkbox"> Route length from lab to display, in metres</label>
@@ -134,7 +231,8 @@
 
             <h3>Ask</h3>
             <ol class="questions">
-                <li>Does the plant LAN join the lab and the melt shop, and is this display using that LAN?</li>
+                <li>Does the plant LAN join the spectrometer PC, the IT server, and the melt shop?</li>
+                <li>Is the junction box near the QE office part of that same LAN?</li>
                 <li>If there is no LAN, which path was installed: dedicated copper cable, fibre, RS-485, plant Wi-Fi, private radio, PLC or SCADA network, or mobile data?</li>
                 <li>Why was that path chosen?</li>
                 <li>What is the route length, and does it go outdoors or beside furnaces?</li>
@@ -151,7 +249,7 @@
         </section>
 
         <section class="card" id="display">
-            <h2>5. Display connections</h2>
+            <h2>7. Display connections</h2>
             <p>Look behind and beside the shop-floor screen. The screen itself may be only a monitor. A small computer behind it may be the machine that actually reads the lab result.</p>
 
             <h3>Watch</h3>
@@ -169,7 +267,7 @@
             <ol class="questions">
                 <li>Is the shop-floor unit a monitor with a PC, or a simple LED board with a controller?</li>
                 <li>What is plugged into the display: plant LAN, dedicated cable, fibre, serial cable, Wi-Fi, or radio?</li>
-                <li>Does the display PC read the lab computer, or does the lab computer push the result to the display?</li>
+                <li>Does the display read the IT server, the spectrometer PC, or another computer?</li>
                 <li>How many displays are connected, and how is each one addressed or named?</li>
                 <li>If two furnaces wait separately, how is the correct result sent to the correct screen?</li>
                 <li>How soon after the lab accepts the result does it appear on the screen?</li>
@@ -180,7 +278,7 @@
         </section>
 
         <section class="card" id="fail">
-            <h2>6. If the data connection fails</h2>
+            <h2>8. If the data connection fails</h2>
             <h3>Watch</h3>
             <div class="checklist" data-group="fail-watch">
                 <label><input type="checkbox"> UPS is connected at the lab computer and at the display</label>
@@ -191,7 +289,8 @@
 
             <h3>Ask</h3>
             <ol class="questions">
-                <li>What happens if the spectrometer export connection fails?</li>
+                <li>What happens if the spectrometer-to-PC protocol fails, or if Transmit is left unpressed?</li>
+                <li>What happens if the IT server or plant LAN is down?</li>
                 <li>What happens if the cable, fibre, Wi-Fi, or radio to the display fails?</li>
                 <li>What happens during a short power dip?</li>
                 <li>Which connection fails most often: spectrometer link, lab computer, cable, display, or power?</li>
@@ -202,38 +301,42 @@
         </section>
 
         <section class="card" id="own">
-            <h2>7. Questions Kerri needs for its own display system</h2>
-            <p>After the visit, Kerri should be able to answer these for the system it wants to start.</p>
+            <h2>9. Questions Kerri needs for its own display system</h2>
+            <p>After the visit, Kerri should be able to answer these for the system it wants to start. At Vizag Steel, the likely pattern is: spectrometer PC software fetches the result, Transmit sends it to the IT server, and plant systems view it on the LAN.</p>
             <ol class="questions">
-                <li>How does the spectrometer hand the result out: TCP/IP, file, serial cable, printer, or typed entry?</li>
-                <li>Which computer stores the result?</li>
-                <li>Which connection joins that computer to the shop-floor display: LAN, dedicated cable, fibre, serial, Wi-Fi, radio, or another path?</li>
+                <li>What protocol and plug join the spectrometer to its PC: RJ45, RS-232, RS-485, USB, or a vendor link?</li>
+                <li>Does vendor software fetch the result, and is Transmit manual or automatic?</li>
+                <li>Which computer or IT server stores the result after Transmit?</li>
+                <li>Which connection joins that server to the shop-floor display: plant LAN, dedicated cable, fibre, serial, Wi-Fi, radio, or another path?</li>
                 <li>What is plugged in at the display: monitor plus PC, or LED board plus controller?</li>
                 <li>How many displays must be connected, and how is each furnace routed to the correct screen?</li>
-                <li>What backup connection is needed if the main path fails?</li>
+                <li>What backup is needed if Transmit, the IT server, or the LAN fails?</li>
             </ol>
             <label class="note-label" for="note-own">Kerri’s own system notes</label>
-            <textarea id="note-own" class="visit-note" rows="6" placeholder="Write the six answers Kerri will use to start its own display system."></textarea>
+            <textarea id="note-own" class="visit-note" rows="6" placeholder="Write the seven answers Kerri will use to start its own display system."></textarea>
         </section>
 
         <section class="card" id="sheet">
-            <h2>8. Tick sheet</h2>
+            <h2>10. Tick sheet</h2>
             <div class="checklist" data-group="sheet">
+                <label><input type="checkbox"> QE description confirmed: PC software, Transmit, IT server, plant viewing</label>
+                <label><input type="checkbox"> Spectrometer-to-PC protocol and plug recorded: RJ45, RS-485, or the exact name</label>
                 <label><input type="checkbox"> Spectrometer make, model, and software recorded</label>
-                <label><input type="checkbox"> Result door recorded: TCP/IP, file, serial, printer, or manual</label>
-                <label><input type="checkbox"> Storage computer recorded: lab PC, server, or vendor box</label>
-                <label><input type="checkbox"> Lab-to-display path recorded: LAN or the no-LAN path they use</label>
+                <label><input type="checkbox"> Transmit method recorded: manual button or automatic</label>
+                <label><input type="checkbox"> Storage place recorded: IT server, lab PC, or vendor box</label>
+                <label><input type="checkbox"> Lab-to-display path recorded: plant LAN or another path</label>
+                <label><input type="checkbox"> LAN junction box near the QE office confirmed as part of this path</label>
                 <label><input type="checkbox"> Cable type and route length recorded</label>
                 <label><input type="checkbox"> Display connection recorded: monitor plus PC, or LED board</label>
                 <label><input type="checkbox"> Number of displays and furnace routing recorded</label>
                 <label><input type="checkbox"> Backup path and link-lost behaviour recorded</label>
-                <label><input type="checkbox"> Six questions for Kerri’s own system answered</label>
+                <label><input type="checkbox"> Seven questions for Kerri’s own system answered</label>
             </div>
         </section>
     </main>
     <script>
         (function () {
-            var storeKey = "kerri-vizag-transfer-visit";
+            var storeKey = "kerri-vizag-transfer-visit-qe";
             function loadState() {
                 try { return JSON.parse(localStorage.getItem(storeKey) || "{}"); }
                 catch (err) { return {}; }
@@ -258,6 +361,16 @@
                 note.addEventListener("input", function () {
                     state[note.id] = note.value;
                     saveState(state);
+                });
+            });
+            document.querySelectorAll(".design-page table").forEach(function (table) {
+                var headers = Array.prototype.map.call(table.querySelectorAll("thead th"), function (th) {
+                    return th.textContent.trim();
+                });
+                Array.prototype.forEach.call(table.querySelectorAll("tbody tr"), function (row) {
+                    Array.prototype.forEach.call(row.querySelectorAll("td"), function (td, index) {
+                        td.setAttribute("data-label", headers[index] || "");
+                    });
                 });
             });
             document.getElementById("printBtn").addEventListener("click", function () {

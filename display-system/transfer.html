@@ -16,6 +16,7 @@
             <a href="index.html">Overview</a>
             <a class="active" href="transfer.html">Transfer design</a>
             <a href="vizag-visit.html">Vizag visit</a>
+            <a href="vizag-it-dossier.html">IT dossier</a>
             <a href="sending.html">Sending station</a>
             <a href="lab.html">Laboratory</a>
             <a href="shopfloor.html">Shop-floor display</a>
@@ -192,6 +193,26 @@
                         <td>Like agreeing that every result slip will be written in the same format. The cable is the pipe; TCP/IP is the language.</td>
                     </tr>
                     <tr>
+                        <td>Protocol</td>
+                        <td>The language two machines use to understand each other. The cable is only the road.</td>
+                        <td>Like agreeing whether a result slip will be written in English or in a maker’s private code. The spectrometer and its PC must use the same protocol.</td>
+                    </tr>
+                    <tr>
+                        <td>RJ45</td>
+                        <td>The common plug on the end of a LAN / Ethernet cable. It is the connector. The protocol is the language that travels after the plug is joined.</td>
+                        <td>Like the coupling on a hose. The coupling lets the hose join the line. The liquid inside is still a separate matter.</td>
+                    </tr>
+                    <tr>
+                        <td>IT server</td>
+                        <td>A plant computer that stores results so other plant systems can view them.</td>
+                        <td>Like a central register in the office. After the result is sent there, more than one screen can read it.</td>
+                    </tr>
+                    <tr>
+                        <td>Transmit button</td>
+                        <td>A button in the spectrometer software that sends the fetched result onward, often to an IT server.</td>
+                        <td>Like signing the lab slip and putting it in the out-tray. Until Transmit is pressed, the floor may not see the result.</td>
+                    </tr>
+                    <tr>
                         <td>Switch</td>
                         <td>A small box that joins several network cables and passes messages to the right machine.</td>
                         <td>Like a manifold or junction box on a pipe line.</td>
@@ -360,9 +381,12 @@
             <h3>Door 5 — typed entry, fallback only</h3>
             <p>If the automatic door is down, the chemist can type the result. The history must mark it as manual. This keeps production moving. It is not the normal method, because typing can introduce errors.</p>
 
+            <h3>What Vizag Steel already described</h3>
+            <p>The Vizag Steel QE head said the spectrometer has a connected PC with the maker’s software. That software fetches the result. A Transmit button then sends the data to an IT server. From that server, any plant system can view the information. A junction box of LAN cables was seen near the QE office. He also warned that the communication protocol between spectrometer and PC must be confirmed. The name he used sounded like RGV45. That is most likely RJ45, the LAN plug, or possibly RS-485. Ask them to write the exact name.</p>
+
             <div class="plain">
                 <strong>What to ask the lab in one visit:</strong>
-                Show us the spectrometer nameplate. Show us the software name. Spark a dummy sample. Show us where the result goes today: printer, file, screen only, or another computer.
+                Show us the spectrometer nameplate. Show us the software name. Show us the cable and protocol between spectrometer and PC. Spark a dummy sample. Show us whether Transmit is pressed, and where the result goes: IT server, printer, file, screen only, or another computer.
             </div>
         </section>
 

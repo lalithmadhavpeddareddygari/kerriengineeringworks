@@ -211,7 +211,8 @@ The files in `display-system/` are a working demonstration of the operating cycl
 
 - `index.html` — overview and links
 - `transfer.html` — full plain-language explanation of how the result moves from lab to shop floor
-- `vizag-visit.html` — data-transfer and display-connection questions for a Vizag Steel plant that already has this display system
+- `vizag-visit.html` — data-transfer and display-connection questions for a Vizag Steel plant that already has this display system, including the QE path: spectrometer PC software, Transmit button, IT server, plant LAN, and the spectrometer-to-PC protocol
+- `vizag-it-dossier.html` — IT meeting questions for the Vizag Steel display path: current system, spectrometer-to-PC protocol, Transmit, IT server, display reading, LAN access, and failure
 - `sending.html` — melt-shop sending station
 - `lab.html` — laboratory console
 - `shopfloor.html` — live shop-floor display
