@@ -309,6 +309,37 @@ body.shopfloor {
 .design-page table { margin-top: 8px; }
 .design-page td, .design-page th { vertical-align: top; }
 .design-page .card { overflow-x: auto; }
+.budget-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin: 16px 0;
+}
+.budget-stat {
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 12px;
+    background: #eef5fc;
+}
+.budget-stat strong { display: block; font-size: 22px; color: var(--navy); }
+.budget-stat span { display: block; margin-top: 4px; color: var(--muted); font-size: 13px; }
+.budget-controls {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+}
+.budget-table input {
+    width: 100%;
+    min-width: 72px;
+    padding: 8px;
+    font-size: 14px;
+}
+.budget-table .item-name,
+.budget-table .purpose { min-width: 180px; }
+.budget-table .qty,
+.budget-table .rate { text-align: right; }
+.budget-table .amount { font-weight: 700; white-space: nowrap; }
+.budget-total { margin-top: 12px; font-weight: 700; }
 .recommend {
     margin-top: 18px;
     padding: 14px 16px;
@@ -324,7 +355,7 @@ body.shopfloor {
 }
 
 @media (max-width: 900px) {
-    .grid-2, .home-cards, .identity, .chem-grid, .elements, .row, .flow, .flow-steps, .visit-flow { grid-template-columns: 1fr; }
+    .grid-2, .home-cards, .identity, .chem-grid, .elements, .row, .flow, .flow-steps, .visit-flow, .budget-stats, .budget-controls { grid-template-columns: 1fr; }
     .status-banner .value { font-size: 32px; }
     .flow-arrow { max-width: none; }
     .design-page table,
