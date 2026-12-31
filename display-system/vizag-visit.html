@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vizag Steel — Data Transfer and Display Connections | Kerri Engineering Works</title>
+    <link rel="stylesheet" href="css/display.css">
+</head>
+<body>
+    <header class="topbar">
+        <div>
+            <h1>Kerri Engineering Works</h1>
+            <p>Vizag Steel — data transfer and display connections</p>
+        </div>
+        <nav class="nav">
+            <a href="index.html">Overview</a>
+            <a href="transfer.html">Transfer design</a>
+            <a class="active" href="vizag-visit.html">Vizag visit</a>
+            <a href="sending.html">Sending station</a>
+            <a href="lab.html">Laboratory</a>
+            <a href="shopfloor.html">Shop-floor display</a>
+            <a href="history.html">History</a>
+        </nav>
+    </header>
+
+    <main class="wrap design-page">
+        <section class="card">
+            <p class="kicker">For Kerri Engineering · Vizag Steel display system</p>
+            <h2>Questions on data transfer and display connections</h2>
+            <p class="lead">This page is only about the display system Kerri wants to start. Vizag Steel already has one installed by another vendor. Ask how the spectrometer result travels, and how the shop-floor screen is connected. Tick each item after you see it or get a clear answer. Write the answer in the box under it.</p>
+            <div class="toc">
+                <a href="#scope">1. What to find out</a>
+                <a href="#spectro">2. Result leaving the spectrometer</a>
+                <a href="#store">3. Lab computer and storage</a>
+                <a href="#path">4. Path from lab to shop floor</a>
+                <a href="#display">5. Display connections</a>
+                <a href="#fail">6. If the connection fails</a>
+                <a href="#own">7. Questions for Kerri’s own system</a>
+                <a href="#sheet">8. Tick sheet</a>
+            </div>
+            <div class="visit-actions">
+                <button type="button" class="btn" id="printBtn">Print this checklist</button>
+                <button type="button" class="secondary" id="clearBtn">Clear ticks and notes</button>
+            </div>
+        </section>
+
+        <section class="card" id="scope">
+            <h2>1. What to find out</h2>
+            <p>There are two data journeys. First the result leaves the spectrometer and is stored. Then the shop-floor screen reads that stored result. The connection between those machines is the part Kerri needs to copy or improve.</p>
+            <div class="flow-steps visit-flow" aria-label="Data transfer from spectrometer to shop-floor display">
+                <div class="flow-box">1. Spectrometer<br><span>Result leaves the instrument PC</span></div>
+                <div class="flow-box">2. Lab computer<br><span>Result is stored</span></div>
+                <div class="flow-box">3. Path<br><span>LAN, cable, fibre, radio, or other link</span></div>
+                <div class="flow-box">4. Display connection<br><span>Screen or PC behind the screen</span></div>
+                <div class="flow-box">5. Shop-floor screen<br><span>Crew sees the chemistry</span></div>
+                <div class="flow-box">6. Backup<br><span>What happens if the link fails</span></div>
+            </div>
+            <div class="plain">
+                <strong>Plain meaning:</strong>
+                A plant LAN is one possible connection. A private cable, fibre, serial line, Wi-Fi, or radio can also join the lab computer to the display. TCP/IP is the language of the message. The cable, fibre, or radio is the road.
+            </div>
+        </section>
+
+        <section class="card" id="spectro">
+            <h2>2. How the result leaves the spectrometer</h2>
+            <p>The spectrometer already has its own computer. Kerri needs to know which door that computer uses to hand the result out.</p>
+
+            <h3>Watch</h3>
+            <div class="checklist" data-group="spectro-watch">
+                <label><input type="checkbox"> Spectrometer make, model, and software name</label>
+                <label><input type="checkbox"> After a spark, the result stays only on the spectrometer PC screen</label>
+                <label><input type="checkbox"> A printer is connected, and a slip is printed</label>
+                <label><input type="checkbox"> A serial cable leaves the spectrometer PC</label>
+                <label><input type="checkbox"> A network cable leaves the spectrometer PC</label>
+                <label><input type="checkbox"> A second computer sits beside the spectrometer and receives the result</label>
+            </div>
+
+            <h3>Ask</h3>
+            <ol class="questions">
+                <li>What is the spectrometer make, model, and software name?</li>
+                <li>After a spark, where does the result go: screen only, printer, file, serial cable, or another computer?</li>
+                <li>Can the spectrometer send the result by TCP/IP? Is that already switched on?</li>
+                <li>Does it write a result file? If yes, is the file CSV, XML, ASCII, or another type, and which folder is used?</li>
+                <li>Is a serial cable used? If yes, is it RS-232 or RS-485?</li>
+                <li>Is the spectrometer PC connected to the plant network, or only to the display-system computer?</li>
+                <li>If the automatic export fails, is the result typed by hand into the display system?</li>
+            </ol>
+            <label class="note-label" for="note-spectro">Notes on the spectrometer connection</label>
+            <textarea id="note-spectro" class="visit-note" rows="4" placeholder="Write make, software, and how the result leaves the instrument."></textarea>
+        </section>
+
+        <section class="card" id="store">
+            <h2>3. Lab computer and storage connection</h2>
+            <p>The result must be kept on a computer, like a lab register. The shop-floor screen then reads that computer.</p>
+
+            <h3>Watch</h3>
+            <div class="checklist" data-group="store-watch">
+                <label><input type="checkbox"> A separate lab PC, server, or vendor box holds the results</label>
+                <label><input type="checkbox"> That computer is connected to the spectrometer PC by cable, network, or file share</label>
+                <label><input type="checkbox"> That computer stays on during production</label>
+                <label><input type="checkbox"> A UPS is connected to that computer</label>
+                <label><input type="checkbox"> The shop-floor display reads from this same computer</label>
+            </div>
+
+            <h3>Ask</h3>
+            <ol class="questions">
+                <li>Where is the result stored after the spectrometer finishes: lab PC, plant server, or vendor computer?</li>
+                <li>How is that computer connected to the spectrometer: TCP/IP, file folder, serial cable, or typed entry?</li>
+                <li>Does the shop-floor screen read this computer directly?</li>
+                <li>If this computer is switched off, does the shop-floor screen go blank or keep the last result?</li>
+                <li>Is the internet required for this storage, or does it stay inside the plant?</li>
+            </ol>
+            <label class="note-label" for="note-store">Notes on storage and lab connection</label>
+            <textarea id="note-store" class="visit-note" rows="4" placeholder="Write where the result is stored and how the spectrometer is connected to it."></textarea>
+        </section>
+
+        <section class="card" id="path">
+            <h2>4. Path and connections from lab to shop floor</h2>
+            <p>This is the main connection Kerri needs to understand. Find which road carries the result from the lab computer to the display.</p>
+
+            <h3>Watch</h3>
+            <div class="checklist" data-group="path-watch">
+                <label><input type="checkbox"> Lab computer is plugged into a plant network socket</label>
+                <label><input type="checkbox"> Display or display PC is plugged into a plant network socket</label>
+                <label><input type="checkbox"> A private data cable runs from lab toward the melt shop</label>
+                <label><input type="checkbox"> The cable is copper Ethernet</label>
+                <label><input type="checkbox"> The cable is optical fibre</label>
+                <label><input type="checkbox"> A switch or junction box sits on the route</label>
+                <label><input type="checkbox"> A serial cable, RS-485, is used to the display</label>
+                <label><input type="checkbox"> Radio or Wi-Fi aerials are fitted at the lab or the display</label>
+                <label><input type="checkbox"> Route length from lab to display, in metres</label>
+                <label><input type="checkbox"> Route is indoor, outdoor, or beside furnaces and cranes</label>
+            </div>
+
+            <h3>Ask</h3>
+            <ol class="questions">
+                <li>Does the plant LAN join the lab and the melt shop, and is this display using that LAN?</li>
+                <li>If there is no LAN, which path was installed: dedicated copper cable, fibre, RS-485, plant Wi-Fi, private radio, PLC or SCADA network, or mobile data?</li>
+                <li>Why was that path chosen?</li>
+                <li>What is the route length, and does it go outdoors or beside furnaces?</li>
+                <li>Is there a backup path if the main cable, fibre, or radio fails?</li>
+                <li>Is the internet required, or does the display run entirely inside the plant?</li>
+                <li>Who owns this connection: instrumentation, IT, or the vendor?</li>
+            </ol>
+            <div class="plain">
+                <strong>How to recognise the connection:</strong>
+                A plant LAN usually means both ends are plugged into the plant’s existing network sockets. A dedicated cable is a private line laid only for this display. Fibre is often a thinner cable with yellow or orange covering. Radio or Wi-Fi has an aerial and no long cable between lab and floor. If they say “the screen reads the server,” ask which cable or radio carries that reading.
+            </div>
+            <label class="note-label" for="note-path">Notes on the lab-to-floor path</label>
+            <textarea id="note-path" class="visit-note" rows="4" placeholder="Write LAN or no LAN, cable type, route length, and backup."></textarea>
+        </section>
+
+        <section class="card" id="display">
+            <h2>5. Display connections</h2>
+            <p>Look behind and beside the shop-floor screen. The screen itself may be only a monitor. A small computer behind it may be the machine that actually reads the lab result.</p>
+
+            <h3>Watch</h3>
+            <div class="checklist" data-group="display-watch">
+                <label><input type="checkbox"> Display is a monitor, an LED board, or both</label>
+                <label><input type="checkbox"> A small PC is connected behind or beside the monitor</label>
+                <label><input type="checkbox"> Network cable, fibre, serial cable, or radio is connected at the display</label>
+                <label><input type="checkbox"> Power supply and UPS are connected at the display</label>
+                <label><input type="checkbox"> Hooter or beacon is wired to the display system</label>
+                <label><input type="checkbox"> More than one display is connected, for example sending station and furnace platform</label>
+                <label><input type="checkbox"> Each display is tied to one furnace or sending station</label>
+            </div>
+
+            <h3>Ask</h3>
+            <ol class="questions">
+                <li>Is the shop-floor unit a monitor with a PC, or a simple LED board with a controller?</li>
+                <li>What is plugged into the display: plant LAN, dedicated cable, fibre, serial cable, Wi-Fi, or radio?</li>
+                <li>Does the display PC read the lab computer, or does the lab computer push the result to the display?</li>
+                <li>How many displays are connected, and how is each one addressed or named?</li>
+                <li>If two furnaces wait separately, how is the correct result sent to the correct screen?</li>
+                <li>How soon after the lab accepts the result does it appear on the screen?</li>
+                <li>What does the screen show if the connection to the lab is lost?</li>
+            </ol>
+            <label class="note-label" for="note-display">Notes on display connections</label>
+            <textarea id="note-display" class="visit-note" rows="4" placeholder="Write display type, what is plugged in, and how many screens are connected."></textarea>
+        </section>
+
+        <section class="card" id="fail">
+            <h2>6. If the data connection fails</h2>
+            <h3>Watch</h3>
+            <div class="checklist" data-group="fail-watch">
+                <label><input type="checkbox"> UPS is connected at the lab computer and at the display</label>
+                <label><input type="checkbox"> Screen shows a link-lost warning if the path fails</label>
+                <label><input type="checkbox"> Last good result stays on screen during that warning</label>
+                <label><input type="checkbox"> A backup cable, radio, or second path is installed</label>
+            </div>
+
+            <h3>Ask</h3>
+            <ol class="questions">
+                <li>What happens if the spectrometer export connection fails?</li>
+                <li>What happens if the cable, fibre, Wi-Fi, or radio to the display fails?</li>
+                <li>What happens during a short power dip?</li>
+                <li>Which connection fails most often: spectrometer link, lab computer, cable, display, or power?</li>
+                <li>What would you change in the connections if this system were installed again?</li>
+            </ol>
+            <label class="note-label" for="note-fail">Notes on connection failures</label>
+            <textarea id="note-fail" class="visit-note" rows="4" placeholder="Write what fails and what backup connection they use."></textarea>
+        </section>
+
+        <section class="card" id="own">
+            <h2>7. Questions Kerri needs for its own display system</h2>
+            <p>After the visit, Kerri should be able to answer these for the system it wants to start.</p>
+            <ol class="questions">
+                <li>How does the spectrometer hand the result out: TCP/IP, file, serial cable, printer, or typed entry?</li>
+                <li>Which computer stores the result?</li>
+                <li>Which connection joins that computer to the shop-floor display: LAN, dedicated cable, fibre, serial, Wi-Fi, radio, or another path?</li>
+                <li>What is plugged in at the display: monitor plus PC, or LED board plus controller?</li>
+                <li>How many displays must be connected, and how is each furnace routed to the correct screen?</li>
+                <li>What backup connection is needed if the main path fails?</li>
+            </ol>
+            <label class="note-label" for="note-own">Kerri’s own system notes</label>
+            <textarea id="note-own" class="visit-note" rows="6" placeholder="Write the six answers Kerri will use to start its own display system."></textarea>
+        </section>
+
+        <section class="card" id="sheet">
+            <h2>8. Tick sheet</h2>
+            <div class="checklist" data-group="sheet">
+                <label><input type="checkbox"> Spectrometer make, model, and software recorded</label>
+                <label><input type="checkbox"> Result door recorded: TCP/IP, file, serial, printer, or manual</label>
+                <label><input type="checkbox"> Storage computer recorded: lab PC, server, or vendor box</label>
+                <label><input type="checkbox"> Lab-to-display path recorded: LAN or the no-LAN path they use</label>
+                <label><input type="checkbox"> Cable type and route length recorded</label>
+                <label><input type="checkbox"> Display connection recorded: monitor plus PC, or LED board</label>
+                <label><input type="checkbox"> Number of displays and furnace routing recorded</label>
+                <label><input type="checkbox"> Backup path and link-lost behaviour recorded</label>
+                <label><input type="checkbox"> Six questions for Kerri’s own system answered</label>
+            </div>
+        </section>
+    </main>
+    <script>
+        (function () {
+            var storeKey = "kerri-vizag-transfer-visit";
+            function loadState() {
+                try { return JSON.parse(localStorage.getItem(storeKey) || "{}"); }
+                catch (err) { return {}; }
+            }
+            function saveState(state) {
+                localStorage.setItem(storeKey, JSON.stringify(state));
+            }
+            var state = loadState();
+            document.querySelectorAll(".checklist").forEach(function (list) {
+                var group = list.getAttribute("data-group");
+                Array.prototype.forEach.call(list.querySelectorAll("input[type=checkbox]"), function (box, index) {
+                    var key = group + "-" + index;
+                    box.checked = !!state[key];
+                    box.addEventListener("change", function () {
+                        state[key] = box.checked;
+                        saveState(state);
+                    });
+                });
+            });
+            document.querySelectorAll(".visit-note").forEach(function (note) {
+                note.value = state[note.id] || "";
+                note.addEventListener("input", function () {
+                    state[note.id] = note.value;
+                    saveState(state);
+                });
+            });
+            document.getElementById("printBtn").addEventListener("click", function () {
+                window.print();
+            });
+            document.getElementById("clearBtn").addEventListener("click", function () {
+                if (!confirm("Clear all ticks and notes from this checklist?")) return;
+                localStorage.removeItem(storeKey);
+                location.reload();
+            });
+        })();
+    </script>
+</body>
+</html>

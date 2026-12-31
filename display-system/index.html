@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spectrometer Result Display System | Kerri Engineering Works</title>
+    <link rel="stylesheet" href="css/display.css">
+</head>
+<body>
+    <header class="topbar">
+        <div>
+            <h1>Kerri Engineering Works</h1>
+            <p>Spectrometer result display system — design prototype</p>
+        </div>
+        <nav class="nav">
+            <a class="active" href="index.html">Overview</a>
+            <a href="transfer.html">Transfer design</a>
+            <a href="vizag-visit.html">Vizag visit</a>
+            <a href="sending.html">Sending station</a>
+            <a href="lab.html">Laboratory</a>
+            <a href="shopfloor.html">Shop-floor display</a>
+            <a href="history.html">History</a>
+        </nav>
+    </header>
+    <main class="wrap">
+        <div class="card" style="margin-bottom:20px;">
+            <h2>Live chemistry back to the shop floor</h2>
+            <p class="lead">After the sample reaches the lab and the spectrometer finishes, the melt shop needs the result immediately so they can go ahead, trim the bath, or hold. This prototype shows that return path.</p>
+            <div class="home-cards">
+                <a class="card" href="transfer.html">
+                    <h2>Transfer design</h2>
+                    <p class="lead">Full plain-language explanation of how the spectrometer result moves from the lab to the shop floor, written so it can be explained to a mechanical engineer.</p>
+                </a>
+                <a class="card" href="vizag-visit.html">
+                    <h2>Vizag Steel visit</h2>
+                    <p class="lead">Questions on data transfer and display connections at a steel plant that already has this system installed.</p>
+                </a>
+                <a class="card" href="sending.html">
+                    <h2>1. Sending station</h2>
+                    <p class="lead">Enter furnace, heat, grade, and sample number, then dispatch the carrier to the lab.</p>
+                </a>
+                <a class="card" href="lab.html">
+                    <h2>2. Laboratory</h2>
+                    <p class="lead">Receive the sample, run the spectrometer, and accept the result for the shop floor.</p>
+                </a>
+                <a class="card" href="shopfloor.html">
+                    <h2>3. Shop-floor display</h2>
+                    <p class="lead">Large live screen for the people waiting at the melt shop. Open this in a second window.</p>
+                </a>
+                <a class="card" href="history.html">
+                    <h2>4. Result history</h2>
+                    <p class="lead">Accepted results stay available for the lab and supervisors.</p>
+                </a>
+            </div>
+            <div class="note">Open the shop-floor display in a second window, then dispatch and analyse a sample. The display updates live. Use Reset demo if you want a clean start.</div>
+            <div class="actions">
+                <a class="btn" href="shopfloor.html" target="_blank">Open shop-floor display</a>
+                <button class="secondary" id="resetBtn" type="button">Reset demo</button>
+            </div>
+        </div>
+        <div class="card">
+            <h2>Design notes</h2>
+            <p class="lead">The full explanation is in <a href="transfer.html">transfer.html</a>. The Vizag Steel data-transfer and display-connection questions are in <a href="vizag-visit.html">vizag-visit.html</a>. Plant-specific items such as spectrometer make, number of displays, and official grade limits still need to be confirmed on the Brake India survey.</p>
+        </div>
+    </main>
+    <script src="js/store.js"></script>
+    <script>
+        document.getElementById("resetBtn").addEventListener("click", function () {
+            KerriDisplay.resetDemo();
+            alert("Demo data cleared.");
+        });
+    </script>
+</body>
+</html>
