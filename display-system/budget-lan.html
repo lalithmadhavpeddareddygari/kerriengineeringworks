@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brakes India display budget — LAN available | Kerri Engineering Works</title>
+    <link rel="stylesheet" href="css/display.css">
+</head>
+<body data-budget="lan">
+    <header class="topbar">
+        <div>
+            <h1>Kerri Engineering Works</h1>
+            <p>Brakes India display budget — plant LAN already available</p>
+        </div>
+        <nav class="nav">
+            <a href="index.html">Overview</a>
+            <a href="transfer.html">Transfer design</a>
+            <a href="vizag-visit.html">Vizag visit</a>
+            <a href="vizag-it-dossier.html">IT dossier</a>
+            <a href="budget-no-lan.html">No-LAN budget</a>
+            <a class="active" href="budget-lan.html">LAN budget</a>
+            <a href="sending.html">Sending station</a>
+            <a href="lab.html">Laboratory</a>
+            <a href="shopfloor.html">Shop-floor display</a>
+            <a href="history.html">History</a>
+        </nav>
+    </header>
+
+    <main class="wrap design-page">
+        <section class="card">
+            <p class="kicker">Internal planning estimate · Brakes India</p>
+            <h2>Conservative budget when the plant LAN is already available</h2>
+            <p class="lead">Use this page when a usable LAN socket already exists at the laboratory and on every line. Kerri supplies the computers, screens, UPS, short LAN drops, and installation, except the spectrometer. Computers are basic branded i3 desktops. Change any quantity, rate, or note. Totals update at once, and the browser keeps your edits.</p>
+            <div class="budget-stats">
+                <div class="budget-stat"><strong id="statTotal">₹0</strong><span>Rounded planning total, including GST</span></div>
+                <div class="budget-stat"><strong id="statBeforeGst">₹0</strong><span>Total before GST</span></div>
+                <div class="budget-stat"><strong id="statDirect">₹0</strong><span>Direct cost before contingency</span></div>
+                <div class="budget-stat"><strong id="statContingency">₹0</strong><span>Contingency</span></div>
+            </div>
+            <div class="plain">
+                <p>The starting figures use 5 lines. Route length does not drive this case, because the plant LAN already covers the 0.5 to 1 km path. Kerri lays only a short local drop, taken as 50 m at each PC location. If a line has no LAN, price that line on <a href="budget-no-lan.html">budget-no-lan.html</a>.</p>
+            </div>
+            <div class="visit-actions">
+                <button type="button" class="btn" id="printBtn">Print this estimate</button>
+                <button type="button" class="secondary" id="resetBtn">Restore original figures</button>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>Planning inputs</h2>
+            <p>Change the line count or local drop length first. The quantities that depend on those two numbers will follow. You can still edit any quantity by hand after that.</p>
+            <div class="budget-controls">
+                <div>
+                    <label for="lineCount">Number of lines</label>
+                    <input id="lineCount" data-store type="number" min="1" step="1" value="5">
+                </div>
+                <div>
+                    <label for="dropMetres">Local LAN drop at each PC location, metres</label>
+                    <input id="dropMetres" data-store type="number" min="1" step="1" value="50">
+                </div>
+                <div>
+                    <label for="routeMetres">Line length for reference, metres</label>
+                    <input id="routeMetres" data-store type="number" min="1" step="1" value="1000">
+                </div>
+                <div>
+                    <label for="contingencyPct">Contingency, percent</label>
+                    <input id="contingencyPct" data-store type="number" min="0" step="0.1" value="20">
+                </div>
+                <div>
+                    <label for="gstPct">GST, percent</label>
+                    <input id="gstPct" data-store type="number" min="0" step="0.1" value="18">
+                </div>
+            </div>
+            <label class="note-label" for="note-assumptions">Assumptions and survey notes</label>
+            <textarea id="note-assumptions" class="visit-note" rows="6">One Brakes India foundry. Plant LAN already available at the laboratory and at every line. Kerri does not lay 0.5 to 1 km fibre. Each line gets a sending-station identity screen and a shop-floor result display. Computers are basic branded i3 desktops: one in the lab, plus two on each line. The spectrometer stays with Brakes India. Plant IT must allow the display computers on the LAN. These figures are internal planning allowances, not a customer quotation.</textarea>
+        </section>
+
+        <section class="card">
+            <h2>Hardware and materials</h2>
+            <table class="budget-table" id="hardwareTable">
+                <thead>
+                    <tr>
+                        <th>Item</th>
+                        <th>Qty</th>
+                        <th>Rate (₹)</th>
+                        <th>Amount (₹)</th>
+                        <th>Purpose</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="budget-row" id="hw-pc" data-qty-rule="pcs">
+                        <td data-label="Item"><input class="item-name" value="Basic branded i3 desktop PC, 8 GB RAM, 512 GB SSD"></td>
+                        <td data-label="Qty"><input class="qty" type="number" min="0" step="1" value="11"></td>
+                        <td data-label="Rate (₹)"><input class="rate" type="number" min="0" step="1" value="35000"></td>
+                        <td data-label="Amount (₹)" class="amount">₹0</td>
+                        <td data-label="Purpose"><input class="purpose" value="One lab PC, plus one sending-station PC and one display PC on each line"></td>
+                    </tr>
+                    <tr class="budget-row" id="hw-windows" data-qty-rule="pcs">
+                        <td data-label="Item"><input class="item-name" value="Windows 11 Pro licence"></td>
+                        <td data-label="Qty"><input class="qty" type="number" min="0" step="1" value="11"></td>
+                        <td data-label="Rate (₹)"><input class="rate" type="number" min="0" step="1" value="16500"></td>
+                        <td data-label="Amount (₹)" class="amount">₹0</td>
+                        <td data-label="Purpose"><input class="purpose" value="One licence for each basic PC"></td>
+                    </tr>
+                    <tr class="budget-row" id="hw-lab-monitor">
+                        <td data-label="Item"><input class="item-name" value="Laboratory monitor, keyboard, and mouse"></td>
+                        <td data-label="Qty"><input class="qty" type="number" min="0" step="1" value="1"></td>
+                        <td data-label="Rate (₹)"><input class="rate" type="number" min="0" step="1" value="15000"></td>
+                        <td data-label="Amount (₹)" class="amount">₹0</td>
+                        <td data-label="Purpose"><input class="purpose" value="Chemist confirmation screen"></td>
+                    </tr>
+                    <tr class="budget-row" id="hw-send-monitor" data-qty-rule="per-line">
+                        <td data-label="Item"><input class="item-name" value="Sending-station 21.5 inch monitor, keyboard, and mouse"></td>
+                        <td data-label="Qty"><input class="qty" type="number" min="0" step="1" value="5"></td>
+                        <td data-label="Rate (₹)"><input class="rate" type="number" min="0" step="1" value="15000"></td>
+                        <td data-label="Amount (₹)" class="amount">₹0</td>
+                        <td data-label="Purpose"><input class="purpose" value="Operator enters furnace, heat, grade, and sample number"></td>
+                    </tr>
+                    <tr class="budget-row" id="hw-floor-monitor" data-qty-rule="per-line">
+                        <td data-label="Item"><input class="item-name" value="Shop-floor 43 inch industrial monitor"></td>
+                        <td data-label="Qty"><input class="qty" type="number" min="0" step="1" value="5"></td>
+                        <td data-label="Rate (₹)"><input class="rate" type="number" min="0" step="1" value="75000"></td>
+                        <td data-label="Amount (₹)" class="amount">₹0</td>
+                        <td data-label="Purpose"><input class="purpose" value="One large result screen on each line"></td>
+                    </tr>
+                    <tr class="budget-row" id="hw-ups" data-qty-rule="ups">
+                        <td data-label="Item"><input class="item-name" value="Online UPS, 1 kVA"></td>
+                        <td data-label="Qty"><input class="qty" type="number" min="0" step="1" value="6"></td>
+                        <td data-label="Rate (₹)"><input class="rate" type="number" min="0" step="1" value="28000"></td>
+                        <td data-label="Amount (₹)" class="amount">₹0</td>
+                        <td data-label="Purpose"><input class="purpose" value="One at the lab, and one at each line display"></td>
+                    </tr>
+                    <tr class="budget-row" id="hw-lab-switch">
+                        <td data-label="Item"><input class="item-name" value="Laboratory Ethernet switch"></td>
+                        <td data-label="Qty"><input class="qty" type="number" min="0" step="1" value="1"></td>
+                        <td data-label="Rate (₹)"><input class="rate" type="number" min="0" step="1" value="12000"></td>
+                        <td data-label="Amount (₹)" class="amount">₹0</td>
+                        <td data-label="Purpose"><input class="purpose" value="Joins the lab PC to the plant LAN if only one socket is free"></td>
+                    </tr>
+                    <tr class="budget-row" id="hw-line-switch" data-qty-rule="per-line">
+                        <td data-label="Item"><input class="item-name" value="Line Ethernet switch"></td>
+                        <td data-label="Qty"><input class="qty" type="number" min="0" step="1" value="5"></td>
+                        <td data-label="Rate (₹)"><input class="rate" type="number" min="0" step="1" value="8000"></td>
+                        <td data-label="Amount (₹)" class="amount">₹0</td>
+                        <td data-label="Purpose"><input class="purpose" value="Joins the sending-station PC and display PC if the line has one LAN socket"></td>
+                    </tr>
+                    <tr class="budget-row" id="hw-cat6" data-qty-rule="lan-drop">
+                        <td data-label="Item"><input class="item-name" value="Armoured Cat6 LAN cable"></td>
+                        <td data-label="Qty"><input class="qty" type="number" min="0" step="1" value="550"></td>
+                        <td data-label="Rate (₹)"><input class="rate" type="number" min="0" step="1" value="140"></td>
+                        <td data-label="Amount (₹)" class="amount">₹0</td>
+                        <td data-label="Purpose"><input class="purpose" value="Short cable from each PC location to the nearest plant LAN socket"></td>
+                    </tr>
+                    <tr class="budget-row" id="hw-conduit" data-qty-rule="lan-drop">
+                        <td data-label="Item"><input class="item-name" value="Local conduit for LAN drops"></td>
+                        <td data-label="Qty"><input class="qty" type="number" min="0" step="1" value="550"></td>
+                        <td data-label="Rate (₹)"><input class="rate" type="number" min="0" step="1" value="200"></td>
+                        <td data-label="Amount (₹)" class="amount">₹0</td>
+                        <td data-label="Purpose"><input class="purpose" value="Protects the short cables from each PC to the plant LAN"></td>
+                    </tr>
+                    <tr class="budget-row" id="hw-patch">
+                        <td data-label="Item"><input class="item-name" value="Patch cords, RJ45, glands, earthing, surge protection"></td>
+                        <td data-label="Qty"><input class="qty" type="number" min="0" step="1" value="1"></td>
+                        <td data-label="Rate (₹)"><input class="rate" type="number" min="0" step="1" value="40000"></td>
+                        <td data-label="Amount (₹)" class="amount">₹0</td>
+                        <td data-label="Purpose"><input class="purpose" value="Finishes each LAN connection"></td>
+                    </tr>
+                    <tr class="budget-row" id="hw-enclosure" data-qty-rule="per-line">
+                        <td data-label="Item"><input class="item-name" value="Shop-floor dust enclosure for PC and UPS"></td>
+                        <td data-label="Qty"><input class="qty" type="number" min="0" step="1" value="5"></td>
+                        <td data-label="Rate (₹)"><input class="rate" type="number" min="0" step="1" value="20000"></td>
+                        <td data-label="Amount (₹)" class="amount">₹0</td>
+                        <td data-label="Purpose"><input class="purpose" value="Simple protection for the basic PC on each melt floor"></td>
+                    </tr>
+                    <tr class="budget-row" id="hw-mount" data-qty-rule="per-line">
+                        <td data-label="Item"><input class="item-name" value="Display and sending-station mounting"></td>
+                        <td data-label="Qty"><input class="qty" type="number" min="0" step="1" value="5"></td>
+                        <td data-label="Rate (₹)"><input class="rate" type="number" min="0" step="1" value="20000"></td>
+                        <td data-label="Amount (₹)" class="amount">₹0</td>
+                        <td data-label="Purpose"><input class="purpose" value="Wall or column mounting on each line"></td>
+                    </tr>
+                    <tr class="budget-row" id="hw-hooter" data-qty-rule="per-line">
+                        <td data-label="Item"><input class="item-name" value="Industrial hooter and beacon"></td>
+                        <td data-label="Qty"><input class="qty" type="number" min="0" step="1" value="5"></td>
+                        <td data-label="Rate (₹)"><input class="rate" type="number" min="0" step="1" value="12000"></td>
+                        <td data-label="Amount (₹)" class="amount">₹0</td>
+                        <td data-label="Purpose"><input class="purpose" value="Alerts the crew on that line when a new result arrives"></td>
+                    </tr>
+                    <tr class="budget-row" id="hw-interface">
+                        <td data-label="Item"><input class="item-name" value="Spectrometer interface kit"></td>
+                        <td data-label="Qty"><input class="qty" type="number" min="0" step="1" value="1"></td>
+                        <td data-label="Rate (₹)"><input class="rate" type="number" min="0" step="1" value="35000"></td>
+                        <td data-label="Amount (₹)" class="amount">₹0</td>
+                        <td data-label="Purpose"><input class="purpose" value="Serial, USB, or file-drop hardware if the instrument needs it"></td>
+                    </tr>
+                </tbody>
+            </table>
+            <p class="budget-total" id="hardwareTotal">₹0 before GST</p>
+        </section>
+
+        <section class="card">
+            <h2>Software and site services</h2>
+            <table class="budget-table" id="servicesTable">
+                <thead>
+                    <tr>
+                        <th>Item</th>
+                        <th>Qty</th>
+                        <th>Rate (₹)</th>
+                        <th>Amount (₹)</th>
+                        <th>Purpose</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="budget-row" id="sv-software">
+                        <td data-label="Item"><input class="item-name" value="Display software configuration"></td>
+                        <td data-label="Qty"><input class="qty" type="number" min="0" step="1" value="1"></td>
+                        <td data-label="Rate (₹)"><input class="rate" type="number" min="0" step="1" value="500000"></td>
+                        <td data-label="Amount (₹)" class="amount">₹0</td>
+                        <td data-label="Purpose"><input class="purpose" value="Capture, grade check, routing by line, shop-floor screens, and history"></td>
+                    </tr>
+                    <tr class="budget-row" id="sv-install">
+                        <td data-label="Item"><input class="item-name" value="Installation labour"></td>
+                        <td data-label="Qty"><input class="qty" type="number" min="0" step="1" value="1"></td>
+                        <td data-label="Rate (₹)"><input class="rate" type="number" min="0" step="1" value="250000"></td>
+                        <td data-label="Amount (₹)" class="amount">₹0</td>
+                        <td data-label="Purpose"><input class="purpose" value="Mounting, short LAN drops, and power"></td>
+                    </tr>
+                    <tr class="budget-row" id="sv-travel">
+                        <td data-label="Item"><input class="item-name" value="Travel and stay for the installation team"></td>
+                        <td data-label="Qty"><input class="qty" type="number" min="0" step="1" value="1"></td>
+                        <td data-label="Rate (₹)"><input class="rate" type="number" min="0" step="1" value="100000"></td>
+                        <td data-label="Amount (₹)" class="amount">₹0</td>
+                        <td data-label="Purpose"><input class="purpose" value="Shorter site work than a full fibre installation"></td>
+                    </tr>
+                    <tr class="budget-row" id="sv-train">
+                        <td data-label="Item"><input class="item-name" value="Commissioning and operator training"></td>
+                        <td data-label="Qty"><input class="qty" type="number" min="0" step="1" value="1"></td>
+                        <td data-label="Rate (₹)"><input class="rate" type="number" min="0" step="1" value="150000"></td>
+                        <td data-label="Amount (₹)" class="amount">₹0</td>
+                        <td data-label="Purpose"><input class="purpose" value="Lab and melt-shop handover, including a LAN check with plant IT"></td>
+                    </tr>
+                    <tr class="budget-row" id="sv-docs">
+                        <td data-label="Item"><input class="item-name" value="Drawings and handover documents"></td>
+                        <td data-label="Qty"><input class="qty" type="number" min="0" step="1" value="1"></td>
+                        <td data-label="Rate (₹)"><input class="rate" type="number" min="0" step="1" value="40000"></td>
+                        <td data-label="Amount (₹)" class="amount">₹0</td>
+                        <td data-label="Purpose"><input class="purpose" value="Equipment list, LAN connection points, and operating notes"></td>
+                    </tr>
+                </tbody>
+            </table>
+            <p class="budget-total" id="servicesTotal">₹0 before GST</p>
+        </section>
+
+        <section class="card">
+            <h2>Build-up to the planning total</h2>
+            <table>
+                <tbody>
+                    <tr><td data-label="Step">Hardware and materials</td><td data-label="Amount" id="sumHardware">₹0</td></tr>
+                    <tr><td data-label="Step">Software and site services</td><td data-label="Amount" id="sumServices">₹0</td></tr>
+                    <tr><td data-label="Step">Direct cost</td><td data-label="Amount" id="sumDirect">₹0</td></tr>
+                    <tr><td data-label="Step">Contingency</td><td data-label="Amount" id="sumContingency">₹0</td></tr>
+                    <tr><td data-label="Step">Total before GST</td><td data-label="Amount" id="sumBeforeGst">₹0</td></tr>
+                    <tr><td data-label="Step">GST</td><td data-label="Amount" id="sumGst">₹0</td></tr>
+                    <tr><td data-label="Step">Planning total, including GST</td><td data-label="Amount" id="sumTotal">₹0</td></tr>
+                    <tr><td data-label="Step">Rounded planning figure</td><td data-label="Amount" id="sumRounded">₹0</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="card">
+            <h2>What this estimate leaves out</h2>
+            <ul class="plain-list">
+                <li>Spectrometer and its own PC. These remain Brakes India laboratory equipment.</li>
+                <li>The plant LAN itself. This page assumes it is already installed and working.</li>
+                <li>New plant LAN backbone or extra fibre between buildings. Needed only if a line has no usable LAN socket.</li>
+                <li>Plant electrical incoming supply. The estimate assumes a suitable 230 V point at the lab and at each line.</li>
+                <li>Major civil work beyond the short local drops.</li>
+                <li>Annual maintenance after warranty.</li>
+                <li>Brakes India firewall or server changes. Plant IT must allow the Kerri computers to talk on the LAN.</li>
+            </ul>
+            <label class="note-label" for="note-edit">Further edits and supplier quotations</label>
+            <textarea id="note-edit" class="visit-note" rows="5" placeholder="Write supplier names, revised rates, or survey measurements here."></textarea>
+        </section>
+    </main>
+    <script src="js/budget.js"></script>
+</body>
+</html>
